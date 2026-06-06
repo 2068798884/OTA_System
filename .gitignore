@@ -1,8 +1,16 @@
+# keil全部编译产物
 *.o
-*.__i
-*.crf
 *.d
+*.crf
 *.iex
-*.bin
 *.axf
 *.hex
+*.bin
+*.__i
+*.dis
+
+# keil工程中间目录
+Objects/
+Listings/
+IAP/
+ota_system/
