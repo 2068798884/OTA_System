@@ -1,0 +1,8 @@
+*.o
+*.__i
+*.crf
+*.d
+*.iex
+*.bin
+*.axf
+*.hex
