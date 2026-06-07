@@ -48,7 +48,8 @@ __heap_limit
 
                 PRESERVE8
                 THUMB
-
+				
+				IMPORT  HardFault_Handler_C   ; <--- 放在这里（全局导入）
 
 ; Vector Table Mapped to Address 0 at Reset
                 AREA    RESET, DATA, READONLY
@@ -158,7 +159,6 @@ NMI_Handler     PROC
                 B       .
                 ENDP
 HardFault_Handler\
-				IMPORT  HardFault_Handler_C   ; 添加这一行，导入C函数
                 PROC
                 EXPORT  HardFault_Handler          [WEAK]
                 TST     LR, #4                ; 检查 EXC_RETURN bit2

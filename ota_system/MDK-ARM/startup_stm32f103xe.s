@@ -48,7 +48,8 @@ __heap_limit
 
                 PRESERVE8
                 THUMB
-
+				
+				IMPORT  HardFault_Handler_C   ; <--- �������ȫ�ֵ��룩
 
 ; Vector Table Mapped to Address 0 at Reset
                 AREA    RESET, DATA, READONLY
@@ -160,7 +161,11 @@ NMI_Handler     PROC
 HardFault_Handler\
                 PROC
                 EXPORT  HardFault_Handler          [WEAK]
-                B       .
+                TST     LR, #4                ; ��� EXC_RETURN bit2
+				ITE     EQ
+				MRSEQ   R0, MSP               ; ʹ�� MSP
+				MRSNE   R0, PSP               ; ʹ�� PSP
+				B       HardFault_Handler_C   ; ��ת�� C ����
                 ENDP
 MemManage_Handler\
                 PROC

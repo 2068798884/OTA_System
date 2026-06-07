@@ -23,8 +23,6 @@
 /* USER CODE BEGIN 0 */
 #include <stdio.h>
 
-Queue_t queue;
-
 char usart1_rx_buffer[200];
 int usart1_rx_flag = 0;
 int usart1_rx_len = 0;
@@ -290,72 +288,14 @@ int fputc(int ch, FILE *f)
     return ch;
 }
 
-// 在你的工程中添加回调函数
-
-// 全局变量：环形缓冲区读指针
-uint16_t volatile dma_read_index = 0;
-uint16_t volatile current_write_index = 0;
-uint16_t volatile last_end_point = 0;
-
-int extent_100_flag = 0;
-
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 {
     if(huart->Instance == USART2)
     {
         // 1. 清除空闲中断标志位
         __HAL_UART_CLEAR_IDLEFLAG(&huart2);
-
-        dma_read_index = current_write_index;
-        // 计算本次接收到的新数据长度（从上次读指针到当前写指针之间的长度）
-        current_write_index = RX_BUFFER_LEN - __HAL_DMA_GET_COUNTER(&hdma_usart2_rx);
-        if(current_write_index < dma_read_index){
-            wifi_control.rx_flag = 1;
-        }
-        wifi_control.current_len = (current_write_index >= dma_read_index) ?
-                       (current_write_index - dma_read_index) :
-                       (RX_BUFFER_LEN - dma_read_index + current_write_index);
-        if (wifi_control.current_len > 0) {
-            wifi_control.rx_flag = 1;
-            
-            if(dma_read_index > current_write_index){
-                int first_cpy_len = RX_BUFFER_LEN - dma_read_index;
-                int second_cpy_len = current_write_index;
-                if(first_cpy_len > (RX_BUFFER_LEN - data_process.end_point)){
-                    int point_len1 = RX_BUFFER_LEN - data_process.end_point;
-                    int point_len2 = first_cpy_len - RX_BUFFER_LEN - data_process.end_point;
-                    memcpy(data_process.rx_buffer + data_process.end_point, wifi_control.rx_buffer + dma_read_index, point_len1);
-                    memcpy(data_process.rx_buffer, wifi_control.rx_buffer + dma_read_index + point_len1, point_len2);
-                }else{
-                    memcpy(data_process.rx_buffer + data_process.end_point, wifi_control.rx_buffer + dma_read_index, first_cpy_len);
-                }
-                
-                memcpy(data_process.rx_buffer + data_process.end_point + first_cpy_len, wifi_control.rx_buffer, second_cpy_len);
-            }else{
-                if(wifi_control.current_len > (RX_BUFFER_LEN - data_process.end_point)){
-                    int point_len1 = RX_BUFFER_LEN - data_process.end_point;
-                    int point_len2 = wifi_control.current_len - RX_BUFFER_LEN - data_process.end_point;
-                    memcpy(data_process.rx_buffer + data_process.end_point, wifi_control.rx_buffer + dma_read_index, point_len1);
-                    memcpy(data_process.rx_buffer, wifi_control.rx_buffer + dma_read_index + point_len1, point_len2);
-                }else{
-                    memcpy(data_process.rx_buffer + data_process.end_point, wifi_control.rx_buffer + dma_read_index, wifi_control.current_len);
-                }
-            }
-            
-            data_process.current_len += wifi_control.current_len;
-            last_end_point = data_process.end_point;
-            data_process.end_point += wifi_control.current_len;
-            
-            if(data_process.end_point >= RX_BUFFER_LEN){
-                data_process.end_point -= RX_BUFFER_LEN;
-            }
-            dma_translate_info_t temp;
-            temp.start = last_end_point;
-            temp.end   = data_process.end_point;
-            temp.len = wifi_control.current_len;
-            Queue_EnQueue(&queue,&temp);
-        }
-
+        updataReceviveData();
+        
     }else if(huart->Instance == USART1){
         // 1. 清除空闲中断标志位
         __HAL_UART_CLEAR_IDLEFLAG(&huart1);
@@ -372,137 +312,5 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
     }
 }
 
-// 原始的按字节 CRC16 Modbus 函数
-uint16_t crc16_modbus(const uint8_t *data, size_t len)
-{
-    uint16_t crc = 0xFFFF,temp = 0;
-    const uint16_t poly = 0x8005;
-    for (size_t i = 0; i < len; i++) {
-        crc ^= data[i];
-        for (int bit = 0; bit < 8; bit++) {
-            if (crc & 0x0001)
-                crc = (crc >> 1) ^ poly;
-            else
-                crc >>= 1;
-        }
-    }
-    return crc;
-}
-
-// 原始的按字节 CRC16 Modbus 函数
-uint16_t crc16_modbus_circle(const uint8_t *data, uint16_t start, uint16_t end)
-{ 
-    printf("change after\r\n");
-    printf(" head_point:%d\r\n end_point :%d\r\n",start,end);
-    uint16_t crc = 0xFFFF,temp = 0,len = 0;
-    if(end < start){
-        len = end + RX_BUFFER_LEN - start;
-    }else{
-        len = end - start;
-    }
-    printf("\r\n");
-    const uint16_t poly = 0x8005;
-    for (size_t i = start; i < len + start; i++) {
-        temp = i;
-        if(temp >= RX_BUFFER_LEN){
-            temp -= RX_BUFFER_LEN;
-        }
-        printf("0x%02X ",data[temp]);
-        crc ^= data[temp];
-        for (int bit = 0; bit < 8; bit++) {
-            if (crc & 0x0001)
-                crc = (crc >> 1) ^ poly;
-            else
-                crc >>= 1;
-        }
-    }
-    printf("\r\n");
-    return crc;
-}
-
-// 对 16 位整数数组计算 CRC（小端模式：低字节在前）
-uint16_t crc16_modbus_words(const uint16_t *words, size_t word_count)
-{
-    // 准备临时字节缓冲区（每个 16 位整数占 2 字节）
-    uint8_t *bytes = (uint8_t*)malloc(sizeof(uint8_t)*word_count*2);
-    for (size_t i = 0; i < word_count; i++) {
-        bytes[i*2]   = (uint8_t)(words[i] & 0xFF);      // 低字节
-        bytes[i*2+1] = (uint8_t)((words[i] >> 8) & 0xFF); // 高字节
-    }
-    uint16_t crc = crc16_modbus(bytes, word_count * 2);
-    free(bytes);
-    return crc;
-}
-
-uint16_t protect_movement(uint16_t origin, uint16_t offset,char mode)
-{
-    uint16_t result = 0;
-    if(mode == '+'){
-        result = origin + offset;
-        if(result >= RX_BUFFER_LEN){
-            result -= RX_BUFFER_LEN;
-        }
-        if(result >= RX_BUFFER_LEN){
-            result -= RX_BUFFER_LEN;
-        }
-    }else if(mode == '-'){
-        if(origin < offset){
-            result = RX_BUFFER_LEN + origin - offset;
-        }else{
-            result = origin - offset;
-        }
-        if(result >= RX_BUFFER_LEN){
-            result -= RX_BUFFER_LEN;
-        }
-    }
-    return result;
-}
-/* 寻找指定字符串内是否存在指定字符 */
-uint16_t compare_str_on_circle(const uint8_t *data, uint16_t start, uint16_t end, const uint8_t *data1)
-{ 
-    int len = 0,len1 = 0,i = 0,j = 0,flag = 0;
-    if(start > end){
-        len = end + RX_BUFFER_LEN - start;
-    }else{
-        len = end - start;
-    }
-    len1 = strlen((const char *)data1);
-    if(len < len1){
-        return 1;
-    }
-//    printf("compare start : %d\r\n",start);
-//    printf("compare end : %d\r\n",end);
-//    printf("length : %d\r\n",len);
-    if(len1 > 30 || len > 30){
-        printf("The length of the array is too long\r\n");
-        return 1;
-    }
-    uint8_t str_temp[len];
-    if(start + len < RX_BUFFER_LEN){
-        memcpy(str_temp, data + start, len);
-    }else{
-        uint16_t first_part_len = 0;
-        uint16_t second_part_len = 0;
-        first_part_len = RX_BUFFER_LEN - start;
-        second_part_len = len - first_part_len;
-        memcpy(str_temp, data + start, first_part_len);
-        memcpy(str_temp + first_part_len, data, second_part_len);
-    }
-    for(int i = 0;i < len - len1 + 1;i++){
-        flag = 0;
-        for(j = i;j < len1 + i;j++){
-            if(str_temp[j] == data1[j]){
-                flag++;
-            }else{
-                flag = 0;
-                break;
-            }
-        }
-        if(flag == len1){
-            return 0;
-        }
-    }
-    return 1;
-}
 
 /* USER CODE END 1 */

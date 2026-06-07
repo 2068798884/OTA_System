@@ -188,7 +188,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
     hdma_usart2_rx.Init.MemInc = DMA_MINC_ENABLE;
     hdma_usart2_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
     hdma_usart2_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
-    hdma_usart2_rx.Init.Mode = DMA_NORMAL;
+    hdma_usart2_rx.Init.Mode = DMA_CIRCULAR;
     hdma_usart2_rx.Init.Priority = DMA_PRIORITY_LOW;
     if (HAL_DMA_Init(&hdma_usart2_rx) != HAL_OK)
     {
@@ -279,11 +279,33 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 int fputc(int ch,FILE *f)
 {
     while (__HAL_UART_GET_FLAG(&huart1, UART_FLAG_TXE) == RESET);
-    // 锟斤拷锟斤拷一锟斤拷锟街凤拷
     HAL_UART_Transmit(&huart1, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
     return ch;
 }
 
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+{
+    if(huart->Instance == USART2)
+    {
+        // 1. 清除空闲中断标志位
+        __HAL_UART_CLEAR_IDLEFLAG(&huart2);
+        updataReceviveData();
+        
+    }else if(huart->Instance == USART1){
+        // 1. 清除空闲中断标志位
+        __HAL_UART_CLEAR_IDLEFLAG(&huart1);
+        // 2. 停止 DMA 接收，计算数据长度
+        HAL_UART_AbortReceive(&huart1);
+        usart1_rx_len = RX_BUFFER_LEN - __HAL_DMA_GET_COUNTER(&hdma_usart1_rx);
+        // 3. 标记接收完成
+        if(usart1_rx_len > 0)
+        {
+            usart1_rx_flag = 1;
+        }
+        // 4. 重新启动 DMA 接收，准备下一次数据
+        HAL_UARTEx_ReceiveToIdle_DMA(&huart1, (uint8_t *)usart1_rx_buffer, RX_BUFFER_LEN);
+    }
+}
 
 
 /* USER CODE END 1 */

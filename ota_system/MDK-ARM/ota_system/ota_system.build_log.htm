@@ -22,7 +22,7 @@ Dialog DLL:      TCM.DLL V1.32.0.0
  
 <h2>Project:</h2>
 E:\STM32Project\ota_system\ota_system\MDK-ARM\ota_system.uvprojx
-Project File Date:  06/06/2026
+Project File Date:  06/07/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 5 (build 528)', folder: 'D:\Keil5\keil5\ARM\ARMCC\Bin'
@@ -30,25 +30,156 @@ Project File Date:  06/06/2026
 Rebuild target 'ota_system'
 assembling startup_stm32f103xe.s...
 compiling main.c...
-../Core/Src/main.c(108): warning:  #223-D: function "printf" declared implicitly
-      printf("123465798\r\n");
-../Core/Src/main.c(60): warning:  #177-D: function "delay_ms"  was declared but never referenced
-  static void delay_ms(uint32_t ms)
-../Core/Src/main.c: 2 warnings, 0 errors
+../BSP/queue.h(25): warning:  #1-D: last line of file ends without a newline
+  #endif
+../BSP/wifi.h(13): warning:  #47-D: incompatible redefinition of macro "FLASH_PAGE_SIZE"  (declared at line 246 of "../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h")
+  #define FLASH_PAGE_SIZE         2048         // 取决于具体芯片，STM32F1 为 2KB
+../BSP/wifi.h(106): warning:  #1-D: last line of file ends without a newline
+  #endif
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+../Core/Src/main.c(101): warning:  #223-D: function "printf" declared implicitly
+      printf("123456789\r\n");
+../Core/Src/main.c(110): warning:  #223-D: function "taskInit" declared implicitly
+      taskInit();
+../Core/Src/main.c: 7 warnings, 0 errors
 compiling gpio.c...
 compiling dma.c...
 compiling fsmc.c...
-../Core/Src/fsmc.c(93): warning:  #223-D: function "printf" declared implicitly
+../Core/Src/fsmc.c(85): warning:  #223-D: function "printf" declared implicitly
       printf("id : 0x%x\r\n",id);
 ../Core/Src/fsmc.c(68): warning:  #177-D: function "LCD_Delay"  was declared but never referenced
   static void LCD_Delay(uint32_t t)
-../Core/Src/fsmc.c(73): warning:  #177-D: function "delay_ms"  was declared but never referenced
-  static void delay_ms(uint32_t ms)
-../Core/Src/fsmc.c: 3 warnings, 0 errors
+../Core/Src/fsmc.c: 2 warnings, 0 errors
 compiling usart.c...
+../BSP/queue.h(25): warning:  #1-D: last line of file ends without a newline
+  #endif
+../BSP/wifi.h(13): warning:  #47-D: incompatible redefinition of macro "FLASH_PAGE_SIZE"  (declared at line 246 of "../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h")
+  #define FLASH_PAGE_SIZE         2048         // 取决于具体芯片，STM32F1 为 2KB
+../BSP/wifi.h(106): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Core/Src/usart.c: 3 warnings, 0 errors
 compiling stm32f1xx_it.c...
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+../Core/Src/stm32f1xx_it.c(313): warning:  #223-D: function "printf" declared implicitly
+      printf("Stack Overflow: %s\r\n", pcTaskName);
+../Core/Src/stm32f1xx_it.c(343): warning:  #223-D: function "printf" declared implicitly
+      printf("\r\n========== Hard Fault ==========\r\n");
+../Core/Src/stm32f1xx_it.c: 4 warnings, 0 errors
 compiling stm32f1xx_hal_msp.c...
+compiling stm32f1xx_hal_timebase_tim.c...
+compiling LED.c...
+..\BSP\LED.h(11): warning:  #1295-D: Deprecated declaration LED1_On - give arg types
+  void LED1_On();
+..\BSP\LED.h(12): warning:  #1295-D: Deprecated declaration LED2_On - give arg types
+  void LED2_On();
+..\BSP\LED.h(13): warning:  #1295-D: Deprecated declaration LED1_Off - give arg types
+  void LED1_Off();
+..\BSP\LED.h(14): warning:  #1295-D: Deprecated declaration LED2_Off - give arg types
+  void LED2_Off();
+..\BSP\LED.h(15): warning:  #1295-D: Deprecated declaration LED1_Toggle - give arg types
+  void LED1_Toggle();
+..\BSP\LED.h(16): warning:  #1295-D: Deprecated declaration LED2_Toggle - give arg types
+  void LED2_Toggle();
+..\BSP\LED.h(18): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\BSP\LED.c(33): warning:  #1-D: last line of file ends without a newline
+  }
+..\BSP\LED.c: 8 warnings, 0 errors
+compiling task_start.c...
+..\BSP\task_start.h(6): warning:  #1-D: last line of file ends without a newline
+  #endif
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+..\BSP\LED.h(11): warning:  #1295-D: Deprecated declaration LED1_On - give arg types
+  void LED1_On();
+..\BSP\LED.h(12): warning:  #1295-D: Deprecated declaration LED2_On - give arg types
+  void LED2_On();
+..\BSP\LED.h(13): warning:  #1295-D: Deprecated declaration LED1_Off - give arg types
+  void LED1_Off();
+..\BSP\LED.h(14): warning:  #1295-D: Deprecated declaration LED2_Off - give arg types
+  void LED2_Off();
+..\BSP\LED.h(15): warning:  #1295-D: Deprecated declaration LED1_Toggle - give arg types
+  void LED1_Toggle();
+..\BSP\LED.h(16): warning:  #1295-D: Deprecated declaration LED2_Toggle - give arg types
+  void LED2_Toggle();
+..\BSP\LED.h(18): warning:  #1-D: last line of file ends without a newline
+  #endif
+../BSP/queue.h(25): warning:  #1-D: last line of file ends without a newline
+  #endif
+../BSP/wifi.h(13): warning:  #47-D: incompatible redefinition of macro "FLASH_PAGE_SIZE"  (declared at line 246 of "../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h")
+  #define FLASH_PAGE_SIZE         2048         // 取决于具体芯片，STM32F1 为 2KB
+../BSP/wifi.h(106): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\BSP\task_start.c(69): warning:  #177-D: variable "count"  was declared but never referenced
+      uint32_t count = 0;
+..\BSP\task_start.c(94): warning:  #223-D: function "printf" declared implicitly
+          printf("LedTask create failed\r\n"); while(1); 
+..\BSP\task_start.c(104): warning:  #223-D: function "printf" declared implicitly
+          printf("LcdTask create failed\r\n"); while(1); 
+..\BSP\task_start.c(114): warning:  #223-D: function "printf" declared implicitly
+          printf("OtaTask create failed\r\n"); while(1); 
+..\BSP\task_start.c(119): warning:  #1-D: last line of file ends without a newline
+  }
+..\BSP\task_start.c: 18 warnings, 0 errors
+compiling wifi.c...
+../BSP/wifi.h(106): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\BSP\queue.h(25): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\BSP\wifi.h(13): warning:  #47-D: incompatible redefinition of macro "FLASH_PAGE_SIZE"  (declared at line 246 of "../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h")
+  #define FLASH_PAGE_SIZE         2048         // 取决于具体芯片，STM32F1 为 2KB
+..\BSP\wifi.h(106): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\BSP\wifi.c(42): warning:  #223-D: function "printf" declared implicitly
+          printf("current queue address : %p\r\n",&dma_translate_info[i]);
+..\BSP\wifi.c(64): warning:  #223-D: function "printf" declared implicitly
+      printf("Flash start\r\n");
+..\BSP\wifi.c(97): warning:  #223-D: function "printf" declared implicitly
+      printf("Flash start\r\n");
+..\BSP\wifi.c(207): warning:  #223-D: function "printf" declared implicitly
+      printf("APP stack: 0x%08X, reset: 0x%08X\n", check_stack, check_reset);
+..\BSP\wifi.c(270): warning:  #223-D: function "printf" declared implicitly
+          printf("OTA_frame.one_data_package_flag : %d\r\n", OTA_frame.one_data_package_flag);
+..\BSP\wifi.c(352): warning:  #223-D: function "printf" declared implicitly
+          printf("OTA_frame.one_data_package_flag : %d\r\n", OTA_frame.one_data_package_flag);
+..\BSP\wifi.c(515): warning:  #223-D: function "printf" declared implicitly
+      printf("OTA_frame.one_data_package_flag : %d\r\n", OTA_frame.one_data_package_flag);
+..\BSP\wifi.c(502): warning:  #177-D: variable "i"  was declared but never referenced
+      uint16_t i = 0;
+..\BSP\wifi.c(558): warning:  #177-D: variable "temp"  was declared but never referenced
+      uint16_t crc = 0xFFFF, temp = 0;
+..\BSP\wifi.c(578): warning:  #223-D: function "printf" declared implicitly
+      printf("change after\r\n");
+..\BSP\wifi.c(682): warning:  #223-D: function "printf" declared implicitly
+          printf("The length of the array is too long\r\n");
+..\BSP\wifi.c(663): warning:  #177-D: variable "i"  was declared but never referenced
+      int len = 0, len1 = 0, i = 0, j = 0, flag = 0;
+..\BSP\wifi.c(730): warning:  #223-D: function "printf" declared implicitly
+      printf("current queue address : %p\r\n", temp1);
+..\BSP\wifi.c(812): warning:  #223-D: function "printf" declared implicitly
+      printf("ota_app_info : 0x%08x\r\n",ota_app_info);
+..\BSP\wifi.c(830): warning:  #1-D: last line of file ends without a newline
+  }
+..\BSP\wifi.c(830): warning:  #940-D: missing return statement at end of non-void function "check_app_number" 
+  }
+..\BSP\wifi.c: 20 warnings, 0 errors
+compiling queue.c...
+..\BSP\queue.h(25): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\BSP\queue.c(57): warning:  #1-D: last line of file ends without a newline
+  }
+..\BSP\queue.c: 2 warnings, 0 errors
 compiling stm32f1xx_hal_gpio_ex.c...
+compiling stm32f1xx_hal_tim.c...
+compiling stm32f1xx_hal_tim_ex.c...
 compiling stm32f1xx_ll_fsmc.c...
 compiling stm32f1xx_hal_nor.c...
 compiling stm32f1xx_hal_sram.c...
@@ -66,12 +197,65 @@ compiling stm32f1xx_hal_flash_ex.c...
 compiling stm32f1xx_hal_exti.c...
 compiling stm32f1xx_hal_uart.c...
 compiling system_stm32f1xx.c...
+compiling croutine.c...
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+..\FreeRTOS\Core\Src\croutine.c: 2 warnings, 0 errors
+compiling event_groups.c...
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+..\FreeRTOS\Core\Src\event_groups.c: 2 warnings, 0 errors
+compiling list.c...
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+..\FreeRTOS\Core\Src\list.c: 2 warnings, 0 errors
+compiling queue.c...
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+..\FreeRTOS\Core\Src\queue.c: 2 warnings, 0 errors
+compiling stream_buffer.c...
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+..\FreeRTOS\Core\Src\stream_buffer.c: 2 warnings, 0 errors
+compiling tasks.c...
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+..\FreeRTOS\Core\Src\tasks.c: 2 warnings, 0 errors
+compiling timers.c...
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+..\FreeRTOS\Core\Src\timers.c: 2 warnings, 0 errors
+compiling port.c...
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+..\FreeRTOS\port\port.c: 2 warnings, 0 errors
+compiling heap_4.c...
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(676): warning:  #47-D: incompatible redefinition of macro "configKERNEL_INTERRUPT_PRIORITY"  (declared at line 318)
+  #define configKERNEL_INTERRUPT_PRIORITY \
+../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
+  #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
+..\FreeRTOS\port\heap_4.c: 2 warnings, 0 errors
 linking...
-Program Size: Code=8284 RO-data=380 RW-data=44 ZI-data=1516  
+Program Size: Code=22676 RO-data=380 RW-data=224 ZI-data=25584  
 FromELF: creating hex file...
 After Build - User command #1: "D:\Keil5\keil5\\ARM\ARMCC\bin\fromelf.exe" --bin --output .\ota_system.bin .\ota_system\ota_system.axf
-After Build - User command #2: fromelf --text -a -c --output=ota_system.dis ./ota_system/ota_system.axf
-".\ota_system\ota_system.axf" - 0 Error(s), 5 Warning(s).
+".\ota_system\ota_system.axf" - 0 Error(s), 82 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -94,7 +278,7 @@ Package Vendor: Keil
 <h2>Collection of Component Files used:</h2>
 
    * Component: ARM::CMSIS:CORE:5.0.1
-Build Time Elapsed:  00:00:20
+Build Time Elapsed:  00:00:30
 </pre>
 </body>
 </html>
