@@ -74,9 +74,9 @@ extern uint16_t volatile dma_read_index;
 extern uint16_t volatile current_write_index;
 extern uint16_t volatile last_end_point;
 
-char usart1_rx_buffer[200];
-int usart1_rx_flag = 0;
-int usart1_rx_len = 0;
+extern char usart1_rx_buffer[200];
+extern int usart1_rx_flag;
+extern int usart1_rx_len;
 
 
 extern Queue_t queue;

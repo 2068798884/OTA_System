@@ -170,10 +170,10 @@ void LCD_Init(void)
     LCD_Write_Data(0x0F);
 
     LCD_Write_Cmd(0x11);    // �˳�˯��ģʽ
-    HAL_Delay(120);
+    LCD_Delay(1200);
 
     LCD_Write_Cmd(0x29);    // ������ʾ
-    HAL_Delay(20);
+    LCD_Delay(200);
 
 #else
     // ��ֻ��һ���������������ɫģʽ��������������ʼ������

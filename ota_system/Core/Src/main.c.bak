@@ -61,6 +61,13 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+#define LED_PORT      GPIOE
+#define LED_PIN       GPIO_PIN_5
+#define LED_ON        LED_PORT->BRR = LED_PIN   // 低电平点亮
+#define LED_OFF       LED_PORT->BSRR = LED_PIN  // 高电平熄灭
+#define LED_TOGGLE    LED_PORT->ODR ^= LED_PIN
+
 /* USER CODE END 0 */
 
 /**
@@ -71,7 +78,7 @@ int main(void)
 {
 
     /* USER CODE BEGIN 1 */
-    //    SCB->VTOR = FLASH_BASE | 0x10000;
+    SCB->VTOR = FLASH_BASE | 0x10000;
     /* USER CODE END 1 */
 
     /* MCU Configuration--------------------------------------------------------*/
@@ -80,12 +87,10 @@ int main(void)
     HAL_Init();
 
     /* USER CODE BEGIN Init */
-
     /* USER CODE END Init */
 
     /* Configure the system clock */
     SystemClock_Config();
-
     /* USER CODE BEGIN SysInit */
 
     /* USER CODE END SysInit */
@@ -95,21 +100,26 @@ int main(void)
     MX_DMA_Init();
     MX_USART1_UART_Init();
     MX_USART2_UART_Init();
+
     MX_FSMC_Init();
     /* USER CODE BEGIN 2 */
-    __enable_irq();    // ���¿����ж�
-    printf("123456789\r\n");
+    check_app_number();
+    __enable_irq();
     WIFI_Init();
-    HAL_Delay(500);
+//    
+//    HAL_Delay(500);
     LCD_Init();
+//    LED_TOGGLE;
     LCD_Fill(0xFFFF);
     /* USER CODE END 2 */
 
     /* Infinite loop */
     /* USER CODE BEGIN WHILE */
+    printf("123\r\n");
     taskInit();
-
-
+    printf("enbale before\r\n");
+    
+    printf("enbale after\r\n");
     while(1) {
         /* USER CODE END WHILE */
 

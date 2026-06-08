@@ -89,18 +89,22 @@ void Flash_Erase(void)
 void Flash_Erase_App(int app_number)
 {
     uint32_t app_addr = 0;
+    uint32_t app_szie = 0;
     if(app_number == 1){
         app_addr = APP1_START_ADDR;
+        app_szie = APP1_SIZE;
     }else if(app_number == 2){
         app_addr = APP2_START_ADDR;
+        app_szie = APP2_SIZE;
     }
+    printf("app_addr :0x%08X \r\n app_szie : 0x%08X \r\n", app_addr, app_szie);
     printf("Flash start\r\n");
     __disable_irq();   // 关闭全局中断
     printf("irq close\r\n");
     FLASH_EraseInitTypeDef EraseInit;
     uint32_t PageError = 0;
     uint32_t addr = app_addr;
-    uint32_t pages = FLASH_SIZE / FLASH_PAGE_SIZE;  //128
+    uint32_t pages = app_szie / FLASH_PAGE_SIZE;  //128
 
     HAL_FLASH_Unlock();
     printf("Flash unlock\r\n");
@@ -405,16 +409,38 @@ void package_data_processing(uint8_t *rx_buf)
             else {
                 printf("crc16  :0X%x\r\n  \
                 crc16_w:0X%x\r\n", crc16, crc16_w);
-
+                find_start = OTA_frame.end_point;
+                if(Queue_IsEmpty(&queue) == 0){
+                    find_start = -1;
+                    dma_translate_info_t temp;
+                    temp.start = OTA_frame.end_point + 2;
+                    temp.end   = wifi_control.current_len + last_end_point;
+                    temp.len = temp.end - temp.start;
+                    if(temp.start >= RX_BUFFER_LEN){
+                        temp.start -= RX_BUFFER_LEN;
+                    }
+                    if(temp.end >= RX_BUFFER_LEN){
+                        temp.end -= RX_BUFFER_LEN;
+                    }
+                    if(temp.len < 0){
+                        temp.len += RX_BUFFER_LEN;
+                    }
+                    printf("crc enqueue\r\n");
+                    Queue_EnQueue(&queue,&temp);
+                }
+                OTA_frame.one_data_package_flag = 0x01;
+                OTA_frame.end_point = 0;
+                printf("OTA_frame.one_data_package_flag : %d\r\n", OTA_frame.one_data_package_flag);
                 for(int i = 0; i < 16; i++) {
                     printf("%d raw : ", i);
 
                     for(int j = 0; j < 32; j++) {
                         printf("%02X ", rx_buf[i * 32 + j]);
                     }
-
+                    
                     printf("\r\n");
                 }
+                return;
             }
 
             if(rx_buf[protect_movement(OTA_frame.head_point, 2, '+')] == ((uint8_t)(cnt_iden >> 8)) &&
@@ -457,7 +483,8 @@ void package_data_processing(uint8_t *rx_buf)
                     }
                     printf("temp : 0x%02x\r\n",temp);
                     printf("wifi recevive packages complete\r\n");
-                    JumpToAppAddr(select_app);
+                    NVIC_SystemReset();
+//                    JumpToAppAddr(select_app);
                 }
                 else {
                     printf("ota_header.current_cnt:%d\r\nota_header.total_pkgs:%d\r\n", ota_header.current_cnt, ota_header.total_pkgs);
@@ -478,7 +505,7 @@ void package_data_processing(uint8_t *rx_buf)
 void OTA_Data_Process(uint8_t *rx_buf, uint16_t start, uint16_t end)
 {
     uint16_t i = 0;
-
+    printf("select_app : %d", select_app);
     if(ota_state == OTA_IDLE) {
         if(select_app == 0){
             Flash_Erase_App(1);
@@ -490,11 +517,12 @@ void OTA_Data_Process(uint8_t *rx_buf, uint16_t start, uint16_t end)
         
         ota_state = OTA_RECV_HEADER;
     }
-
+    printf("OTA_frame.one_data_package_flag : %d\r\n", OTA_frame.one_data_package_flag);
     if((OTA_frame.one_data_package_flag & 0x01) == 0) {
         OTA_frame.head_point = findStringOnStr(rx_buf, start, end, 0xAA55);
 
         if(OTA_frame.head_point < 0) {
+            printf("not find AA55\r\n");
             return;
         }
 
@@ -507,6 +535,7 @@ void OTA_Data_Process(uint8_t *rx_buf, uint16_t start, uint16_t end)
         OTA_frame.end_point = findStringOnStr(rx_buf, start, end, 0xBB55);
 
         if(OTA_frame.end_point < 0) {
+            printf("not find BB55\r\n");
             return;
         }
 
@@ -522,10 +551,10 @@ void OTA_Data_Process(uint8_t *rx_buf, uint16_t start, uint16_t end)
         package_data_processing(rx_buf);
     }
 
-clear_frame_info:
-    OTA_frame.head_point = 0;
-    OTA_frame.end_point  = 0;
-    OTA_frame.one_data_package_flag = 0x00;
+//clear_frame_info:
+//    OTA_frame.head_point = 0;
+//    OTA_frame.end_point  = 0;
+//    OTA_frame.one_data_package_flag = 0x00;
 }
 
 // 原始的按字节 CRC16 Modbus 函数
@@ -723,7 +752,7 @@ void OTA_Recevive_Data_process(void)
 
     printf("wifi_control.current_len : %d\r\n", temp1->len);
     printf("usart2 recv hex(len=%d):\r\n", temp1->len);
-    printf("start : %d:\r\nend : %d\r\n", temp1->start, temp1->end);
+//    printf("start : %d:\r\nend : %d\r\n", temp1->start, temp1->end);
 
     for(uint16_t i = temp1->start; i < (temp1->len + temp1->start); i++) {
         uint16_t temp =  i;
@@ -752,7 +781,8 @@ void OTA_Recevive_Data_process(void)
         OTA_frame.head_point = 0;
         OTA_frame.end_point  = 0;
         OTA_frame.one_data_package_flag = 0;
-        printf(" head_point:%d\r\n end_point :%d\r\n", OTA_frame.head_point, OTA_frame.end_point);
+//        printf(" head_point:%d\r\n end_point :%d\r\n", OTA_frame.head_point, OTA_frame.end_point);
+        printf("check Package is Truth\r\n");
     }
 
     printf(" start:%d\r\n end:%d\r\n len:%d\r\n", temp1->start, temp1->end, temp1->len);

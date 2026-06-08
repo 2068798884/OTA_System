@@ -34,6 +34,7 @@ void vLedToggleTask(void *pvParameters)
     {
         // 翻转LED电平
         LED2_Toggle();
+        LED1_Toggle();
         // 延时500ms，主动让出CPU
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
@@ -49,7 +50,7 @@ void vLcdRefreshTask(void *pvParameters)
     for(;;)
     {
         // 清屏/固定位置刷新内容，根据你LCD接口修改
-        LCD_Fill(color_buf[count]);
+//        LCD_Fill(color_buf[count]);
         count++;
         if(count >= 8){
             count = 0;

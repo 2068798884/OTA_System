@@ -106,10 +106,10 @@ int main(void)
     /* USER CODE BEGIN 2 */
     
     WIFI_Init();
-    Flash_Erase();
-    if(Flash_Write_byte(CURRENT_APP_INFO, 0x00) == -1) {
-        printf("init ota app info flash write failed\r\n");
-    }
+//    Flash_Erase_IAP_Flag();
+//    if(Flash_Write_byte(CURRENT_APP_INFO, 0x01) == -1) {
+//        printf("init ota app info flash write failed\r\n");
+//    }
     /* USER CODE END 2 */
     /* Infinite loop */
     /* USER CODE BEGIN WHILE */

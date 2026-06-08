@@ -85,6 +85,7 @@ void WIFI_Init(void);
 void operation(void *pUser, void *pData);
 void Flash_Erase(void);
 void Flash_Erase_App(int app_number);
+void Flash_Erase_IAP_Flag(void);
 int Flash_Write(uint32_t addr, uint8_t *data, uint32_t len, uint16_t start);
 int Flash_Write_byte(uint32_t addr, uint8_t data);
 void JumpToAppAddr(int aera_number);

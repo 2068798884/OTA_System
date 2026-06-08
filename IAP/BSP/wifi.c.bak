@@ -86,6 +86,8 @@ void Flash_Erase(void)
     __enable_irq();    // 重新开启中断
 }
 
+void Flash_Erase_IAP_Flag(void)
+
 void Flash_Erase_App(int app_number)
 {
     uint32_t app_addr = 0;
@@ -407,7 +409,7 @@ void package_data_processing(uint8_t *rx_buf)
                 crc16_w:0X%x\r\n", crc16, crc16_w);
                 find_start = OTA_frame.end_point;
                 if(Queue_IsEmpty(&queue) == 0){
-                    find_start == -1;
+                    find_start = -1;
                     dma_translate_info_t temp;
                     temp.start = OTA_frame.end_point + 2;
                     temp.end   = wifi_control.current_len + last_end_point;
@@ -479,7 +481,8 @@ void package_data_processing(uint8_t *rx_buf)
                     }
                     printf("temp : 0x%02x\r\n",temp);
                     printf("wifi recevive packages complete\r\n");
-                    JumpToAppAddr(select_app);
+                    NVIC_SystemReset();
+//                    JumpToAppAddr(select_app);
                 }
                 else {
                     printf("ota_header.current_cnt:%d\r\nota_header.total_pkgs:%d\r\n", ota_header.current_cnt, ota_header.total_pkgs);

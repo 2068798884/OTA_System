@@ -22,7 +22,7 @@ Dialog DLL:      TCM.DLL V1.32.0.0
  
 <h2>Project:</h2>
 E:\STM32Project\ota_system\ota_system\MDK-ARM\ota_system.uvprojx
-Project File Date:  06/07/2026
+Project File Date:  06/08/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 5 (build 528)', folder: 'D:\Keil5\keil5\ARM\ARMCC\Bin'
@@ -40,9 +40,9 @@ compiling main.c...
   #define configKERNEL_INTERRUPT_PRIORITY \
 ../FreeRTOS/Core/Inc/FreeRTOSConfig.h(678): warning:  #47-D: incompatible redefinition of macro "configMAX_SYSCALL_INTERRUPT_PRIORITY"  (declared at line 326)
   #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
-../Core/Src/main.c(101): warning:  #223-D: function "printf" declared implicitly
-      printf("123456789\r\n");
-../Core/Src/main.c(110): warning:  #223-D: function "taskInit" declared implicitly
+../Core/Src/main.c(118): warning:  #223-D: function "printf" declared implicitly
+      printf("123\r\n");
+../Core/Src/main.c(119): warning:  #223-D: function "taskInit" declared implicitly
       taskInit();
 ../Core/Src/main.c: 7 warnings, 0 errors
 compiling gpio.c...
@@ -50,9 +50,7 @@ compiling dma.c...
 compiling fsmc.c...
 ../Core/Src/fsmc.c(85): warning:  #223-D: function "printf" declared implicitly
       printf("id : 0x%x\r\n",id);
-../Core/Src/fsmc.c(68): warning:  #177-D: function "LCD_Delay"  was declared but never referenced
-  static void LCD_Delay(uint32_t t)
-../Core/Src/fsmc.c: 2 warnings, 0 errors
+../Core/Src/fsmc.c: 1 warning, 0 errors
 compiling usart.c...
 ../BSP/queue.h(25): warning:  #1-D: last line of file ends without a newline
   #endif
@@ -142,35 +140,37 @@ compiling wifi.c...
           printf("current queue address : %p\r\n",&dma_translate_info[i]);
 ..\BSP\wifi.c(64): warning:  #223-D: function "printf" declared implicitly
       printf("Flash start\r\n");
-..\BSP\wifi.c(97): warning:  #223-D: function "printf" declared implicitly
+..\BSP\wifi.c(91): warning:  #223-D: function "printf" declared implicitly
       printf("Flash start\r\n");
-..\BSP\wifi.c(207): warning:  #223-D: function "printf" declared implicitly
+..\BSP\wifi.c(127): warning:  #223-D: function "printf" declared implicitly
+      printf("app_addr :0x%08X \r\n app_szie : 0x%08X \r\n", app_addr, app_szie);
+..\BSP\wifi.c(238): warning:  #223-D: function "printf" declared implicitly
       printf("APP stack: 0x%08X, reset: 0x%08X\n", check_stack, check_reset);
-..\BSP\wifi.c(270): warning:  #223-D: function "printf" declared implicitly
+..\BSP\wifi.c(301): warning:  #223-D: function "printf" declared implicitly
           printf("OTA_frame.one_data_package_flag : %d\r\n", OTA_frame.one_data_package_flag);
-..\BSP\wifi.c(352): warning:  #223-D: function "printf" declared implicitly
+..\BSP\wifi.c(383): warning:  #223-D: function "printf" declared implicitly
           printf("OTA_frame.one_data_package_flag : %d\r\n", OTA_frame.one_data_package_flag);
-..\BSP\wifi.c(515): warning:  #223-D: function "printf" declared implicitly
-      printf("OTA_frame.one_data_package_flag : %d\r\n", OTA_frame.one_data_package_flag);
-..\BSP\wifi.c(502): warning:  #177-D: variable "i"  was declared but never referenced
+..\BSP\wifi.c(536): warning:  #223-D: function "printf" declared implicitly
+      printf("select_app : %d", select_app);
+..\BSP\wifi.c(535): warning:  #177-D: variable "i"  was declared but never referenced
       uint16_t i = 0;
-..\BSP\wifi.c(558): warning:  #177-D: variable "temp"  was declared but never referenced
+..\BSP\wifi.c(591): warning:  #177-D: variable "temp"  was declared but never referenced
       uint16_t crc = 0xFFFF, temp = 0;
-..\BSP\wifi.c(578): warning:  #223-D: function "printf" declared implicitly
+..\BSP\wifi.c(611): warning:  #223-D: function "printf" declared implicitly
       printf("change after\r\n");
-..\BSP\wifi.c(682): warning:  #223-D: function "printf" declared implicitly
+..\BSP\wifi.c(715): warning:  #223-D: function "printf" declared implicitly
           printf("The length of the array is too long\r\n");
-..\BSP\wifi.c(663): warning:  #177-D: variable "i"  was declared but never referenced
+..\BSP\wifi.c(696): warning:  #177-D: variable "i"  was declared but never referenced
       int len = 0, len1 = 0, i = 0, j = 0, flag = 0;
-..\BSP\wifi.c(730): warning:  #223-D: function "printf" declared implicitly
+..\BSP\wifi.c(763): warning:  #223-D: function "printf" declared implicitly
       printf("current queue address : %p\r\n", temp1);
-..\BSP\wifi.c(812): warning:  #223-D: function "printf" declared implicitly
+..\BSP\wifi.c(845): warning:  #223-D: function "printf" declared implicitly
       printf("ota_app_info : 0x%08x\r\n",ota_app_info);
-..\BSP\wifi.c(830): warning:  #1-D: last line of file ends without a newline
+..\BSP\wifi.c(863): warning:  #1-D: last line of file ends without a newline
   }
-..\BSP\wifi.c(830): warning:  #940-D: missing return statement at end of non-void function "check_app_number" 
+..\BSP\wifi.c(863): warning:  #940-D: missing return statement at end of non-void function "check_app_number" 
   }
-..\BSP\wifi.c: 20 warnings, 0 errors
+..\BSP\wifi.c: 21 warnings, 0 errors
 compiling queue.c...
 ..\BSP\queue.h(25): warning:  #1-D: last line of file ends without a newline
   #endif
@@ -252,7 +252,7 @@ compiling heap_4.c...
   #define configMAX_SYSCALL_INTERRUPT_PRIORITY \
 ..\FreeRTOS\port\heap_4.c: 2 warnings, 0 errors
 linking...
-Program Size: Code=22676 RO-data=380 RW-data=224 ZI-data=25584  
+Program Size: Code=22872 RO-data=380 RW-data=224 ZI-data=25584  
 FromELF: creating hex file...
 After Build - User command #1: "D:\Keil5\keil5\\ARM\ARMCC\bin\fromelf.exe" --bin --output .\ota_system.bin .\ota_system\ota_system.axf
 ".\ota_system\ota_system.axf" - 0 Error(s), 82 Warning(s).
@@ -278,7 +278,7 @@ Package Vendor: Keil
 <h2>Collection of Component Files used:</h2>
 
    * Component: ARM::CMSIS:CORE:5.0.1
-Build Time Elapsed:  00:00:30
+Build Time Elapsed:  00:00:29
 </pre>
 </body>
 </html>

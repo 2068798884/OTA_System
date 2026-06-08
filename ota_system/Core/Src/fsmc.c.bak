@@ -70,14 +70,6 @@ static void LCD_Delay(uint32_t t)
     while(t--);
 }
 
-static void delay_ms(uint32_t ms)
-{
-    uint32_t i, j;
-    for (i = 0; i < ms; i++)
-        for (j = 0; j < 8000; j++)  // 粗略延时，需根据主频调整
-            __NOP();
-}
-
 /**
  * @brief  2.4�� ILI9341 LCD ��ʼ��
  */

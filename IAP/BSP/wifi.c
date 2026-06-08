@@ -86,6 +86,33 @@ void Flash_Erase(void)
     __enable_irq();    // 重新开启中断
 }
 
+void Flash_Erase_IAP_Flag(void)
+{
+    printf("Flash start\r\n");
+    __disable_irq();   // 关闭全局中断
+    printf("irq close\r\n");
+    FLASH_EraseInitTypeDef EraseInit;
+    uint32_t PageError = 0;
+    uint32_t addr = OTA_FLASH_INFO_ADDR;
+    uint32_t pages = FLASH_PAGE_SIZE / FLASH_PAGE_SIZE;  //128
+
+    HAL_FLASH_Unlock();
+    printf("Flash unlock\r\n");
+    EraseInit.TypeErase = FLASH_TYPEERASE_PAGES;
+    EraseInit.PageAddress = addr;
+    EraseInit.NbPages = pages;
+
+    //    EraseInit.NbPages = 1;
+    if(HAL_FLASHEx_Erase(&EraseInit, &PageError) != HAL_OK) {
+        printf("Erase error\r\n");
+        Error_Handler();
+    }
+
+    printf("Erase finsh\r\n");
+    HAL_FLASH_Lock();
+    __enable_irq();    // 重新开启中断
+}
+
 void Flash_Erase_App(int app_number)
 {
     uint32_t app_addr = 0;
@@ -479,7 +506,8 @@ void package_data_processing(uint8_t *rx_buf)
                     }
                     printf("temp : 0x%02x\r\n",temp);
                     printf("wifi recevive packages complete\r\n");
-                    JumpToAppAddr(select_app);
+                    NVIC_SystemReset();
+//                    JumpToAppAddr(select_app);
                 }
                 else {
                     printf("ota_header.current_cnt:%d\r\nota_header.total_pkgs:%d\r\n", ota_header.current_cnt, ota_header.total_pkgs);
