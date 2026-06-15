@@ -10,7 +10,7 @@ OTA_State_t ota_state = OTA_IDLE;
 OTA_Header_t ota_header;
 uint32_t select_app = 0;
 
-Queue_t queue;
+my_Queue_t queue;
 
 uint16_t volatile dma_read_index = 0;
 uint16_t volatile current_write_index = 0;
@@ -51,7 +51,7 @@ void WIFI_Init(void)
 
 void operation(void *pUser, void *pData)
 {
-    Queue_t *q = (Queue_t *)pUser;
+    my_Queue_t *q = (my_Queue_t *)pUser;
     dma_translate_info_t *q1 = q->pData[q->rear];
     dma_translate_info_t *p = (dma_translate_info_t *)pData;
     q1->start = p->start;

@@ -3,7 +3,7 @@
 
 #include "usart.h"
 
-#include "queue.h"
+#include "my_queue.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -78,7 +78,7 @@ extern char usart1_rx_buffer[200];
 extern int usart1_rx_flag;
 extern int usart1_rx_len;
 
-extern Queue_t queue;
+extern my_Queue_t queue;
 
 void WIFI_Init(void);
 void operation(void *pUser, void *pData);

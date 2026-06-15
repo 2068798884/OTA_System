@@ -86,80 +86,7 @@ void NMI_Handler(void)
   /* USER CODE END NonMaskableInt_IRQn 1 */
 }
 
-/**
-  * @brief This function handles Hard fault interrupt.
-  */
 
-
-// HardFault C 处理函数
-void HardFault_Handler_C(uint32_t *stack_frame)
-{
-    // 1. 从栈帧中提取异常发生时的寄存器
-    uint32_t r0  = stack_frame[0];
-    uint32_t r1  = stack_frame[1];
-    uint32_t r2  = stack_frame[2];
-    uint32_t r3  = stack_frame[3];
-    uint32_t r12 = stack_frame[4];
-    uint32_t lr  = stack_frame[5];  // 异常前的 LR（返回地址）
-    uint32_t pc  = stack_frame[6];  // 异常前的 PC
-    uint32_t psr = stack_frame[7];  // xPSR
-
-    // 2. 读取 SCB 中错误状态寄存器
-    uint32_t hfsr = SCB->HFSR;
-    uint32_t cfsr = SCB->CFSR;
-    uint32_t mmfar = SCB->MMFAR;
-    uint32_t bfar  = SCB->BFAR;
-
-    // 3. 关中断，防止打印过程中被干扰
-    __disable_irq();
-
-    // 4. 打印信息（通过串口）
-    printf("\r\n========== Hard Fault ==========\r\n");
-
-    printf("PC: ");
-    printf("%x",pc);
-    printf("\r\nLR: ");
-    printf("%x",lr);
-    printf("\r\nPSR: ");
-    printf("%x",psr);
-    printf("\r\n");
-
-    printf("R0: ");
-    printf("%x",r0);
-    printf("\r\nR1: ");
-    printf("%x",r1);
-    printf("\r\nR2: ");
-    printf("%x",r2);
-    printf("\r\nR3: ");
-    printf("%x",r3);
-    printf("\r\n");
-
-    printf("R12: ");
-    printf("%x",r12);
-    printf("\r\n");
-
-    printf("HFSR: ");
-    printf("%x",hfsr);
-    printf("\r\nCFSR: ");
-    printf("%x",cfsr);
-    printf("\r\n");
-
-    if (cfsr & (1 << 7)) {  // MMARVALID
-        printf("MMFAR: ");
-        printf("%x",mmfar);
-        printf("\r\n");
-    }
-    if (cfsr & (1 << 9)) {  // BFARVALID
-        printf("BFAR: ");
-        printf("%x",bfar);
-        printf("\r\n");
-    }
-
-    printf("================================\r\n");
-
-    // 5. 无限循环，等待复位
-    while (1);
-}
 
 /**
   * @brief This function handles Memory management fault.
@@ -351,5 +278,78 @@ void USART2_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
+/**
+  * @brief This function handles Hard fault interrupt.
+  */
 
+
+// HardFault C 处理函数
+void HardFault_Handler_C(uint32_t *stack_frame)
+{
+    // 1. 从栈帧中提取异常发生时的寄存器
+    uint32_t r0  = stack_frame[0];
+    uint32_t r1  = stack_frame[1];
+    uint32_t r2  = stack_frame[2];
+    uint32_t r3  = stack_frame[3];
+    uint32_t r12 = stack_frame[4];
+    uint32_t lr  = stack_frame[5];  // 异常前的 LR（返回地址）
+    uint32_t pc  = stack_frame[6];  // 异常前的 PC
+    uint32_t psr = stack_frame[7];  // xPSR
+
+    // 2. 读取 SCB 中错误状态寄存器
+    uint32_t hfsr = SCB->HFSR;
+    uint32_t cfsr = SCB->CFSR;
+    uint32_t mmfar = SCB->MMFAR;
+    uint32_t bfar  = SCB->BFAR;
+
+    // 3. 关中断，防止打印过程中被干扰
+    __disable_irq();
+
+    // 4. 打印信息（通过串口）
+    printf("\r\n========== Hard Fault ==========\r\n");
+
+    printf("PC: ");
+    printf("%x",pc);
+    printf("\r\nLR: ");
+    printf("%x",lr);
+    printf("\r\nPSR: ");
+    printf("%x",psr);
+    printf("\r\n");
+
+    printf("R0: ");
+    printf("%x",r0);
+    printf("\r\nR1: ");
+    printf("%x",r1);
+    printf("\r\nR2: ");
+    printf("%x",r2);
+    printf("\r\nR3: ");
+    printf("%x",r3);
+    printf("\r\n");
+
+    printf("R12: ");
+    printf("%x",r12);
+    printf("\r\n");
+
+    printf("HFSR: ");
+    printf("%x",hfsr);
+    printf("\r\nCFSR: ");
+    printf("%x",cfsr);
+    printf("\r\n");
+
+    if (cfsr & (1 << 7)) {  // MMARVALID
+        printf("MMFAR: ");
+        printf("%x",mmfar);
+        printf("\r\n");
+    }
+    if (cfsr & (1 << 9)) {  // BFARVALID
+        printf("BFAR: ");
+        printf("%x",bfar);
+        printf("\r\n");
+    }
+
+    printf("================================\r\n");
+
+    // 5. 无限循环，等待复位
+    while (1);
+}
 /* USER CODE END 1 */

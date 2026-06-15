@@ -665,9 +665,9 @@
 #define INCLUDE_xTaskGetHandle                 0
 #define INCLUDE_xTaskResumeFromISR             1
 
-#define xPortPendSVHandler  PendSV_Handler
-#define vPortSVCHandler     SVC_Handler
-#define xPortSysTickHandler SysTick_Handler
+//#define xPortPendSVHandler  PendSV_Handler
+//#define vPortSVCHandler     SVC_Handler
+//#define xPortSysTickHandler SysTick_Handler
 
 #define configPRIO_BITS                 4
 #define configLIBRARY_LOWEST_INTERRUPT_PRIORITY   15

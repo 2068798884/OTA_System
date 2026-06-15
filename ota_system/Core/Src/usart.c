@@ -287,22 +287,22 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 {
     if(huart->Instance == USART2)
     {
-        // 1. Çå³ý¿ÕÏÐÖÐ¶Ï±êÖ¾Î»
+        // 1. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶Ï±ï¿½Ö¾Î»
         __HAL_UART_CLEAR_IDLEFLAG(&huart2);
         updataReceviveData();
         
     }else if(huart->Instance == USART1){
-        // 1. Çå³ý¿ÕÏÐÖÐ¶Ï±êÖ¾Î»
+        // 1. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶Ï±ï¿½Ö¾Î»
         __HAL_UART_CLEAR_IDLEFLAG(&huart1);
-        // 2. Í£Ö¹ DMA ½ÓÊÕ£¬¼ÆËãÊý¾Ý³¤¶È
+        // 2. Í£Ö¹ DMA ï¿½ï¿½ï¿½Õ£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ý³ï¿½ï¿½ï¿½
         HAL_UART_AbortReceive(&huart1);
         usart1_rx_len = RX_BUFFER_LEN - __HAL_DMA_GET_COUNTER(&hdma_usart1_rx);
-        // 3. ±ê¼Ç½ÓÊÕÍê³É
+        // 3. ï¿½ï¿½Ç½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         if(usart1_rx_len > 0)
         {
             usart1_rx_flag = 1;
         }
-        // 4. ÖØÐÂÆô¶¯ DMA ½ÓÊÕ£¬×¼±¸ÏÂÒ»´ÎÊý¾Ý
+        // 4. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ DMA ï¿½ï¿½ï¿½Õ£ï¿½×¼ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         HAL_UARTEx_ReceiveToIdle_DMA(&huart1, (uint8_t *)usart1_rx_buffer, RX_BUFFER_LEN);
     }
 }

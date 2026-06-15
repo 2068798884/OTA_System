@@ -272,11 +272,9 @@ K]
   164 0000000A F01E 0F04       TST              LR, #4      ; ï¿½ï¿½ï¿½ EXC_RET
                                                             URN bit2
   165 0000000E BF0C            ITE              EQ
-  166 00000010 F3EF 8008       MRSEQ            R0, MSP     ; Ê¹ï¿½ï¿½ MSP
-  167 00000014 F3EF 8009       MRSNE            R0, PSP     ; Ê¹ï¿½ï¿½ PSP
-  168 00000018 F7FF BFFE       B                HardFault_Handler_C ; ï¿½ï¿½×ªï
-                                                            ¿½ï¿½ C ï¿½ï¿½ï¿½ï¿
-                                                            ½
+  166 00000010 F3EF 8008       MRSEQ            R0, MSP     ;
+  167 00000014 F3EF 8009       MRSNE            R0, PSP     ; 
+  168 00000018 F7FF BFFE       B                HardFault_Handler_C ; 
   169 0000001C                 ENDP
   171 0000001C         MemManage_Handler
                                PROC
@@ -323,14 +321,14 @@ K]
   202 0000002A         
   203 0000002A         Default_Handler
                                PROC
+  204 0000002A         
+  205 0000002A                 EXPORT           WWDG_IRQHandler            [WEA
 
 
 
 ARM Macro Assembler    Page 6 
 
 
-  204 0000002A         
-  205 0000002A                 EXPORT           WWDG_IRQHandler            [WEA
 K]
   206 0000002A                 EXPORT           PVD_IRQHandler             [WEA
 K]
@@ -388,14 +386,14 @@ K]
 K]
   233 0000002A                 EXPORT           TIM2_IRQHandler            [WEA
 K]
+  234 0000002A                 EXPORT           TIM3_IRQHandler            [WEA
+K]
 
 
 
 ARM Macro Assembler    Page 7 
 
 
-  234 0000002A                 EXPORT           TIM3_IRQHandler            [WEA
-K]
   235 0000002A                 EXPORT           TIM4_IRQHandler            [WEA
 K]
   236 0000002A                 EXPORT           I2C1_EV_IRQHandler         [WEA
@@ -453,14 +451,14 @@ K]
   262 0000002A                 EXPORT           DMA2_Channel2_IRQHandler   [WEA
 K]
   263 0000002A                 EXPORT           DMA2_Channel3_IRQHandler   [WEA
+K]
+  264 0000002A                 EXPORT           DMA2_Channel4_5_IRQHandler [WEA
 
 
 
 ARM Macro Assembler    Page 8 
 
 
-K]
-  264 0000002A                 EXPORT           DMA2_Channel4_5_IRQHandler [WEA
 K]
   265 0000002A         
   266 0000002A         WWDG_IRQHandler
@@ -518,14 +516,14 @@ K]
   318 0000002A         UART4_IRQHandler
   319 0000002A         UART5_IRQHandler
   320 0000002A         TIM6_IRQHandler
+  321 0000002A         TIM7_IRQHandler
+  322 0000002A         DMA2_Channel1_IRQHandler
 
 
 
 ARM Macro Assembler    Page 9 
 
 
-  321 0000002A         TIM7_IRQHandler
-  322 0000002A         DMA2_Channel1_IRQHandler
   323 0000002A         DMA2_Channel2_IRQHandler
   324 0000002A         DMA2_Channel3_IRQHandler
   325 0000002A         DMA2_Channel4_5_IRQHandler

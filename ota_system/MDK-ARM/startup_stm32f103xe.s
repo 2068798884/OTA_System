@@ -163,9 +163,9 @@ HardFault_Handler\
                 EXPORT  HardFault_Handler          [WEAK]
                 TST     LR, #4                ; ��� EXC_RETURN bit2
 				ITE     EQ
-				MRSEQ   R0, MSP               ; ʹ�� MSP
-				MRSNE   R0, PSP               ; ʹ�� PSP
-				B       HardFault_Handler_C   ; ��ת�� C ����
+				MRSEQ   R0, MSP               ;
+				MRSNE   R0, PSP               ; 
+				B       HardFault_Handler_C   ; 
                 ENDP
 MemManage_Handler\
                 PROC

@@ -1,6 +1,6 @@
-#include "queue.h"
+#include "my_queue.h"
 
-void Queue_Init(Queue_t *q,void *p[], void (*callback)(void *pUser, void *pData))
+void Queue_Init(my_Queue_t *q,void *p[], void (*callback)(void *pUser, void *pData))
 {
     q->front = 0;
     q->rear = 0;
@@ -10,7 +10,7 @@ void Queue_Init(Queue_t *q,void *p[], void (*callback)(void *pUser, void *pData)
     }
 }
 
-int Queue_IsEmpty(Queue_t *q)
+int Queue_IsEmpty(my_Queue_t *q)
 {
     if(q->front == q->rear){
         return 0;
@@ -18,7 +18,7 @@ int Queue_IsEmpty(Queue_t *q)
     return -1;
 }
 
-int Queue_IsFull(Queue_t *q)
+int Queue_IsFull(my_Queue_t *q)
 {
     if((q->rear + 1) % QUEUE_MAX_LEN == q->front){
         return 0;
@@ -26,7 +26,7 @@ int Queue_IsFull(Queue_t *q)
     return -1;
 }
 
-int Queue_EnQueue(Queue_t *q,void *p)
+int Queue_EnQueue(my_Queue_t *q,void *p)
 {
     if(Queue_IsFull(q) == 0){
         return -1;
@@ -37,7 +37,7 @@ int Queue_EnQueue(Queue_t *q,void *p)
     return 0;
 }
 
-void *Queue_DeQueue(Queue_t *q)
+void *Queue_DeQueue(my_Queue_t *q)
 {
     if(Queue_IsEmpty(q) == 0){
         return NULL;
@@ -48,7 +48,7 @@ void *Queue_DeQueue(Queue_t *q)
     return p;
 }
 
-void *Queue_Peek(Queue_t *q)
+void *Queue_Peek(my_Queue_t *q)
 {
     if(Queue_IsEmpty(q) == 0){
         return NULL;

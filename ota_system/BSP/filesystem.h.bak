@@ -1,0 +1,23 @@
+#ifndef __FILESYSTEM_H
+#define __FILESYSTEM_H
+
+#include "diskio.h"
+#include "ff.h"
+
+#include "fatfs.h"
+#include "sdio.h"
+#include <stdio.h>
+#include <string.h>
+
+extern FIL fil;           // 文件对象
+extern DIR dir;           // 目录对象
+extern FILINFO fno;       // 文件信息对象
+
+extern UINT bytesRead;    // 实际读取的字节数
+extern char readBuf[512]; // 文件读取缓冲区
+
+void sd_card_init(void);
+void read_file_example(const char* path);
+void list_directory_example(const char* path);
+
+#endif

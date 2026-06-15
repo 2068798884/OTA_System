@@ -19,15 +19,18 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "dma.h"
+#include "fatfs.h"
+#include "sdio.h"
 #include "usart.h"
 #include "gpio.h"
 #include "fsmc.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "FreeRTOS.h"
-#include "task.h"
+//#include "FreeRTOS.h"
+//#include "task.h"
 
+#include "filesystem.h"
 #include "wifi.h"
 
 /* USER CODE END Includes */
@@ -68,6 +71,59 @@ void SystemClock_Config(void);
 #define LED_OFF       LED_PORT->BSRR = LED_PIN  // 高电平熄灭
 #define LED_TOGGLE    LED_PORT->ODR ^= LED_PIN
 
+void test_sd_read_write(void)
+{
+    HAL_StatusTypeDef res;
+    uint8_t write_buf[512];
+    uint8_t read_buf[512];
+    uint32_t test_sector = 100;  // 使用一个不会覆盖文件系统的扇区（例如100）
+
+    // 准备测试数据：填充递增模式
+    for(uint16_t i = 0; i < 512; i++) {
+        write_buf[i] = (uint8_t)i;
+    }
+
+    // 1. 写入扇区
+    res = HAL_SD_WriteBlocks(&hsd, write_buf, test_sector, 1, 5000);
+
+    if(res != HAL_OK) {
+        printf("Write failed, status: %d\n", res);
+        return;
+    }
+
+    printf("Write sector %lu success\n", test_sector);
+
+    // 等待写完成
+    while(HAL_SD_GetCardState(&hsd) != HAL_SD_CARD_TRANSFER) {
+        HAL_Delay(1);
+    }
+
+    // 2. 读取同一个扇区
+    res = HAL_SD_ReadBlocks(&hsd, read_buf, test_sector, 1, 5000);
+
+    if(res != HAL_OK) {
+        printf("Read failed, status: %d\n", res);
+        return;
+    }
+
+    while(HAL_SD_GetCardState(&hsd) != HAL_SD_CARD_TRANSFER) {
+        HAL_Delay(1);
+    }
+
+    // 3. 比较数据
+    if(memcmp(write_buf, read_buf, 512) == 0) {
+        printf("Read/Write test PASSED, data consistent.\n");
+    }
+    else {
+        printf("Read/Write test FAILED, data mismatch.\n");
+
+        // 打印前几个字节
+        for(int i = 0; i < 16; i++) {
+            printf("w[%d]=%02x r[%d]=%02x\n", i, write_buf[i], i, read_buf[i]);
+        }
+    }
+}
+
 /* USER CODE END 0 */
 
 /**
@@ -78,7 +134,7 @@ int main(void)
 {
 
     /* USER CODE BEGIN 1 */
-    SCB->VTOR = FLASH_BASE | 0x40000;
+    //    SCB->VTOR = FLASH_BASE | 0x40000;
     /* USER CODE END 1 */
 
     /* MCU Configuration--------------------------------------------------------*/
@@ -91,6 +147,7 @@ int main(void)
 
     /* Configure the system clock */
     SystemClock_Config();
+
     /* USER CODE BEGIN SysInit */
 
     /* USER CODE END SysInit */
@@ -100,27 +157,42 @@ int main(void)
     MX_DMA_Init();
     MX_USART1_UART_Init();
     MX_USART2_UART_Init();
-
     MX_FSMC_Init();
+    MX_SDIO_SD_Init();
+    MX_FATFS_Init();
     /* USER CODE BEGIN 2 */
     check_app_number();
-    __enable_irq();
-    WIFI_Init();
-//    
-//    HAL_Delay(500);
+    //    __enable_irq();
+    //    WIFI_Init();
     LCD_Init();
-//    LED_TOGGLE;
-    LCD_Fill(0xFFFF);
+    LCD_Fill(0x8888);
+
+
+    HAL_Delay(500);  // 等待卡上电稳定
+
     /* USER CODE END 2 */
 
     /* Infinite loop */
     /* USER CODE BEGIN WHILE */
-    printf("123\r\n");
-    taskInit();
-    printf("enbale before\r\n");
+
+    printf("start\r\n");
+//    format_sd_card("0:");
+
+
     
-    printf("enbale after\r\n");
+    list_directory("/");
+//    create_directory("0:/123456");
+    
+    create_file("0:/123456/456.txt","这是递归目录文件创建测试\r\n");
+    create_file("0:/123456/123666.txt","第二个中文测试文件\r\n");
+    list_directory("/123456");
+    read_file("0:/123456/456.txt");
+    read_file("0:/123456/123666.txt");
+
+    printf("end\r\n");
+
     while(1) {
+
         /* USER CODE END WHILE */
 
         /* USER CODE BEGIN 3 */

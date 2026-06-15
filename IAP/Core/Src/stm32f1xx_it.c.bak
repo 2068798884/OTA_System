@@ -86,8 +86,6 @@ void NMI_Handler(void)
   /* USER CODE END NonMaskableInt_IRQn 1 */
 }
 
-void HardFault_Handler_C(uint32_t *stack_frame);
-
 /**
   * @brief This function handles Hard fault interrupt.
   */

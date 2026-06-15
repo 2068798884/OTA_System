@@ -1,0 +1,134 @@
+#include "filesystem.h"
+
+FIL fil;           // 文件对象
+DIR dir;           // 目录对象
+FILINFO fno;       // 文件信息对象
+
+UINT bytesRead;    // 实际读取的字节数
+char readBuf[512]; // 文件读取缓冲区
+
+/**
+ * @brief  初始化SD卡并挂载文件系统
+ */
+void sd_card_init(void)
+{
+    FRESULT res;
+    uint8_t retry = 5;
+    
+    // 等待 SDIO 硬件就绪，增加重试
+    while (HAL_SD_GetState(&hsd) != HAL_SD_STATE_READY && retry--) {
+        printf("SDIO state: %d, retry...\n", HAL_SD_GetState(&hsd));
+        HAL_Delay(200);
+        // 尝试重新初始化
+        if (HAL_SD_Init(&hsd) != HAL_OK) {
+            printf("HAL_SD_Init again failed\n");
+        }
+    }
+    
+    if (HAL_SD_GetState(&hsd) != HAL_SD_STATE_READY) {
+        printf("SDIO still not ready, check hardware\n");
+//        return;
+    }
+    
+    // 获取卡信息
+    HAL_SD_CardInfoTypeDef cardInfo;
+    if (HAL_SD_GetCardInfo(&hsd, &cardInfo) != HAL_OK) {
+        printf("Get card info failed\n");
+        return;
+    }
+    printf("Card capacity: %llu MB\n", (uint64_t)cardInfo.LogBlockNbr * cardInfo.LogBlockSize / (1024*1024));
+    
+    
+}
+/**
+ * @brief  读取指定文件的内容
+ * @param  path: 文件路径，如 "test.txt"
+ */
+void read_file_example(const char* path)
+{
+    FRESULT res;
+
+    printf("\r\n--- read file: %s ---\r\n", path);
+
+    // 打开文件（只读模式）
+    res = f_open(&fil, path, FA_READ);
+    if (res != FR_OK)
+    {
+        printf("file open failed error code: %d\r\n", res);
+        return;
+    }
+
+    // 循环读取文件内容
+    while (1)
+    {
+        // 读取512字节
+        res = f_read(&fil, readBuf, sizeof(readBuf) - 1, &bytesRead);
+        if (res != FR_OK || bytesRead == 0)
+        {
+            break; // 读取结束或出错
+        }
+
+        // 字符串结尾加'\0'，确保printf安全
+        readBuf[bytesRead] = '\0';
+        printf("%s", readBuf);
+    }
+
+    // 关闭文件
+    f_close(&fil);
+    printf("\r\n--- file read finish ---\r\n");
+}
+
+/**
+ * @brief  遍历指定目录下的所有文件和子目录
+ * @param  path: 目录路径，如 "/" 表示根目录
+ */
+void list_directory_example(const char* path)
+{
+    FRESULT res;
+    char fullPath[256];
+
+    printf("\r\n--- over directory: %s ---\r\n", path);
+
+    // 打开目录
+    res = f_opendir(&dir, path);
+    if (res != FR_OK)
+    {
+        printf("Dir open failed error code: %d\r\n", res);
+        return;
+    }
+
+    // 循环读取目录项
+    while (1)
+    {
+        // 读取下一个文件/目录信息
+        res = f_readdir(&dir, &fno);
+        if (res != FR_OK || fno.fname[0] == 0)
+        {
+            break; // 读取结束或出错
+        }
+
+        // 跳过 "." 和 ".."
+        if (strcmp(fno.fname, ".") == 0 || strcmp(fno.fname, "..") == 0)
+        {
+            continue;
+        }
+
+        // 打印文件/目录名
+        if (fno.fattrib & AM_DIR)
+        {
+            printf("[Dir] %s\r\n", fno.fname);
+            // 如果是目录，可以递归遍历（可选）
+            snprintf(fullPath, sizeof(fullPath), "%s/%s", path, fno.fname);
+            list_directory_example(fullPath);
+        }
+        else
+        {
+            printf("[file] %s  size : %lu byte\r\n", fno.fname, fno.fsize);
+        }
+    }
+
+    // 关闭目录
+    f_closedir(&dir);
+    printf("--- Dir over finish ---\r\n");
+}
+

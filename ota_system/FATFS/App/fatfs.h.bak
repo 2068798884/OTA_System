@@ -1,0 +1,172 @@
+/* USER CODE BEGIN Header */
+/**
+  ******************************************************************************
+  * @file   fatfs.h
+  * @brief  Header for fatfs applications
+  ******************************************************************************
+  * @attention
+  *
+  * Copyright (c) 2026 STMicroelectronics.
+  * All rights reserved.
+  *
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
+  *
+  ******************************************************************************
+  */
+/* USER CODE END Header */
+/* Define to prevent recursive inclusion -------------------------------------*/
+#ifndef __fatfs_H
+#define __fatfs_H
+#ifdef __cplusplus
+ extern "C" {
+#endif
+
+#include "ff.h"
+#include "ff_gen_drv.h"
+#include "sd_diskio.h" /* defines SD_Driver as external */
+
+/* USER CODE BEGIN Includes */
+#define FF_MAX_SS 512
+/* USER CODE END Includes */
+
+extern uint8_t retSD; /* Return value for SD */
+extern char SDPath[4]; /* SD logical drive path */
+extern FATFS SDFatFS; /* File system object for SD logical drive */
+extern FIL SDFile; /* File object for SD */
+
+void MX_FATFS_Init(void);
+
+/* USER CODE BEGIN Prototypes */
+FRESULT list_directory(const char* path)
+{
+    DIR dir;
+    FILINFO fno;
+    FRESULT res = f_opendir(&dir, path);
+    if (res != FR_OK) {
+        printf("Open dir '%s' failed: %d\n", path, res);
+        return res;
+    }
+
+    printf("=== Directory: %s ===\n", path);
+    while (1) {
+        res = f_readdir(&dir, &fno);
+        if (res != FR_OK || fno.fname[0] == 0) break;
+
+        if (fno.fattrib & AM_DIR) {
+            printf("[DIR]  %s\n", fno.fname);
+        } else {
+            printf("[FILE] %s  (%lu bytes)\n", fno.fname, fno.fsize);
+        }
+    }
+    f_closedir(&dir);
+    printf("=== End of listing ===\n");
+    return FR_OK;
+}
+
+FRESULT create_file(const char* path, const char* content)
+{
+    FIL fil;
+    UINT bw;
+    FRESULT res = f_open(&fil, path, FA_CREATE_ALWAYS | FA_WRITE);
+    if (res != FR_OK) {
+        printf("Create file '%s' failed: %d\n", path, res);
+        return res;
+    }
+
+    if (content != NULL) {
+        size_t len = strlen(content);
+        res = f_write(&fil, content, len, &bw);
+        if (res == FR_OK && bw == len) {
+            printf("Written %d bytes to '%s'\n", bw, path);
+        } else {
+            printf("Write to '%s' failed: %d\n", path, res);
+        }
+    } else {
+        printf("Created empty file '%s'\n", path);
+    }
+    f_close(&fil);
+    return res;
+}
+
+FRESULT create_directory(const char* path)
+{
+    FRESULT res = f_mkdir(path);
+    if (res == FR_OK) {
+        printf("Directory '%s' created\n", path);
+    } else {
+        printf("Create dir '%s' failed: %d\n", path, res);
+    }
+    return res;
+}
+
+FRESULT delete_file(const char* path)
+{
+    FRESULT res = f_unlink(path);
+    if (res == FR_OK) {
+        printf("File '%s' deleted\n", path);
+    } else {
+        printf("Delete file '%s' failed: %d\n", path, res);
+    }
+    return res;
+}
+
+static FRESULT delete_directory_recursive(const char* path)
+{
+    DIR dir;
+    FILINFO fno;
+    FRESULT res;
+    char fullpath[256];
+
+    res = f_opendir(&dir, path);
+    if (res != FR_OK) return res;
+
+    while (1) {
+        res = f_readdir(&dir, &fno);
+        if (res != FR_OK || fno.fname[0] == 0) break;
+
+        if (strcmp(fno.fname, ".") == 0 || strcmp(fno.fname, "..") == 0) continue;
+
+        snprintf(fullpath, sizeof(fullpath), "%s/%s", path, fno.fname);
+
+        if (fno.fattrib & AM_DIR) {
+            res = delete_directory_recursive(fullpath);
+            if (res != FR_OK) break;
+            res = f_unlink(fullpath);
+            if (res != FR_OK) break;
+        } else {
+
+            res = f_unlink(fullpath);
+            if (res != FR_OK) break;
+        }
+    }
+    f_closedir(&dir);
+    return res;
+}
+
+
+FRESULT delete_directory(const char* path)
+{
+    FRESULT res = delete_directory_recursive(path);
+    if (res == FR_OK) {
+        res = f_unlink(path);
+        if (res == FR_OK) {
+            printf("Directory '%s' and all contents deleted\n", path);
+        } else {
+            printf("Delete directory '%s' itself failed: %d\n", path, res);
+        }
+    } else {
+        printf("Delete directory '%s' failed: %d\n", path, res);
+    }
+    return res;
+}
+
+FRESULT format_sd_card(const char* drive);
+FRESULT read_file_to_buffer(const char* path, void* buf, size_t buf_size, size_t* out_size);
+FRESULT read_file(const char* path);
+/* USER CODE END Prototypes */
+#ifdef __cplusplus
+}
+#endif
+#endif /*__fatfs_H */
