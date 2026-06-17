@@ -22,32 +22,17 @@ Dialog DLL:      TCM.DLL V1.32.0.0
  
 <h2>Project:</h2>
 E:\STM32Project\OTA_System\ota_system\MDK-ARM\ota_system.uvprojx
-Project File Date:  06/15/2026
+Project File Date:  06/17/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 5 (build 528)', folder: 'D:\Keil5\keil5\ARM\ARMCC\Bin'
 Build target 'ota_system'
-compiling fatfs.c...
-compiling main.c...
-../BSP/my_queue.h(25): warning:  #1-D: last line of file ends without a newline
-  #endif
-../BSP/wifi.h(13): warning:  #47-D: incompatible redefinition of macro "FLASH_PAGE_SIZE"  (declared at line 246 of "../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_flash_ex.h")
-  #define FLASH_PAGE_SIZE         2048         // 取决于具体芯片，STM32F1 为 2KB
-../BSP/wifi.h(106): warning:  #1-D: last line of file ends without a newline
-  #endif
-../Core/Src/main.c(90): warning:  #223-D: function "printf" declared implicitly
-          printf("Write failed, status: %d\n", res);
-../Core/Src/main.c(94): warning:  #223-D: function "printf" declared implicitly
-      printf("Write sector %lu success\n", test_sector);
-../Core/Src/main.c(178): warning:  #223-D: function "printf" declared implicitly
-      printf("start\r\n");
-../Core/Src/main.c: 6 warnings, 0 errors
 linking...
-Program Size: Code=22216 RO-data=400 RW-data=84 ZI-data=5268  
+Program Size: Code=16932 RO-data=400 RW-data=84 ZI-data=5268  
 FromELF: creating hex file...
 After Build - User command #1: "D:\Keil5\keil5\\ARM\ARMCC\bin\fromelf.exe" --bin --output .\ota_system.bin .\ota_system\ota_system.axf
 After Build - User command #2: fromelf --text -a -c --output=.\ota_system.dis .\ota_system\ota_system.axf
-".\ota_system\ota_system.axf" - 0 Error(s), 6 Warning(s).
+".\ota_system\ota_system.axf" - 0 Error(s), 0 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -70,7 +55,7 @@ Package Vendor: Keil
 <h2>Collection of Component Files used:</h2>
 
    * Component: ARM::CMSIS:CORE:5.0.1
-Build Time Elapsed:  00:00:02
+Build Time Elapsed:  00:00:00
 </pre>
 </body>
 </html>

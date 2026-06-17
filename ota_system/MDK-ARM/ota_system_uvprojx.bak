@@ -83,7 +83,7 @@
             <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>1</RunUserProg2>
             <UserProg1Name>"$K\ARM\ARMCC\bin\fromelf.exe" --bin --output .\ota_system.bin .\ota_system\ota_system.axf</UserProg1Name>
-            <UserProg2Name>fromelf --text -a -c --output=.\ota_system .\ota_system\ota_sysyem.axf</UserProg2Name>
+            <UserProg2Name>fromelf --text -a -c --output=.\ota_system.dis .\ota_system\ota_system.axf</UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopA1X>0</nStopA1X>
@@ -336,7 +336,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xE</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;../BSP;../FATFS/Target;../FATFS/App;../Middlewares/Third_Party/FatFs/src;../Middlewares/Third_Party/FatFs/src/drivers;../FreeRTOS;../FreeRTOS/port;../FreeRTOS/Core/Src;../FreeRTOS/Core/Inc</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;../BSP;../FATFS/Target;../FATFS/App;../Middlewares/Third_Party/FatFs/src;../Middlewares/Third_Party/FatFs/src/drivers;../FreeRTOS;../FreeRTOS/port;../FreeRTOS/Core/Src;../FreeRTOS/Core/Inc;..\LVGL;..\LVGL\lvgl;..\LVGL\porting</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1633,6 +1633,191 @@
                   </Cads>
                 </FileArmAds>
               </FileOption>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>LVGL/Core</GroupName>
+          <Files>
+            <File>
+              <FileName>lv_group.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_group.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_class.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj_class.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_draw.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj_draw.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_event.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj_event.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_id_builtin.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj_id_builtin.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_pos.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj_pos.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_property.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj_property.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_scroll.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj_scroll.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_style.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj_style.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_style_gen.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj_style_gen.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_obj_tree.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_obj_tree.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_observer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_observer.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_refr.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\core\lv_refr.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>LVGL/debugging/monkey</GroupName>
+          <Files>
+            <File>
+              <FileName>lv_monkey.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\debugging\monkey\lv_monkey.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>LVGL/debugging/sysmon</GroupName>
+          <Files>
+            <File>
+              <FileName>lv_sysmon.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\debugging\sysmon\lv_sysmon.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>LVGL/debugging/test</GroupName>
+          <Files>
+            <File>
+              <FileName>lv_test_display.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\debugging\test\lv_test_display.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_test_fs.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\debugging\test\lv_test_fs.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_test_helpers.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\debugging\test\lv_test_helpers.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_test_indev.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\debugging\test\lv_test_indev.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_test_indev_gesture.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\debugging\test\lv_test_indev_gesture.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_test_screenshot_compare.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\debugging\test\lv_test_screenshot_compare.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>LVGL/debugging/vg_lite_tvg</GroupName>
+          <Files>
+            <File>
+              <FileName>vg_lite_matrix.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\debugging\vg_lite_tvg\vg_lite_matrix.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>LVGL/display</GroupName>
+          <Files>
+            <File>
+              <FileName>lv_display.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\display\lv_display.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>LVGLVGL/draw/convert/helium</GroupName>
+          <Files>
+            <File>
+              <FileName>lv_draw_buf_convert_helium.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\draw\convert\helium\lv_draw_buf_convert_helium.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>LVGLVGL/draw/convert/neon</GroupName>
+          <Files>
+            <File>
+              <FileName>lv_draw_buf_convert_neon.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\draw\convert\neon\lv_draw_buf_convert_neon.c</FilePath>
+            </File>
+            <File>
+              <FileName>lv_draw_buf_convert_neon.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\draw\convert\neon\lv_draw_buf_convert_neon.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>LVGLVGL/draw/convert</GroupName>
+          <Files>
+            <File>
+              <FileName>lv_draw_buf_convert.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\LVGL\lvgl\src\draw\convert\lv_draw_buf_convert.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -96,7 +96,7 @@ FRESULT create_file(const char* path, const char* content)
 //        printf("File '%s' is existing\r\n", path);
 //        return res;
 //    }
-    res = f_open(&SDFile, path, FA_CREATE_NEW | FA_WRITE);
+    res = f_open(&SDFile, path, FA_CREATE_NEW | FA_WRITE | FA_READ);
     if (res != FR_OK) {
         printf("Create file '%s' failed: %d\n", path, res);
         return res;

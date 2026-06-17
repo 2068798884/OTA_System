@@ -9,6 +9,5 @@
 *.__i
 *.dis
 
-# keil工程中间目录
-Objects/
-Listings/
+
+ota_system/LVGL/

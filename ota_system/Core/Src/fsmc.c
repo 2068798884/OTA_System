@@ -24,31 +24,25 @@
 /* USER CODE BEGIN 0 */
 
 uint16_t color_buf[] = {
-    0x0000, // ��
-    0xFFFF, // ��
-    0xF800, // ��
-    0x07E0, // ��
-    0x001F, // ��
-    0xFFE0, // ��
-    0xF81F, // ��
-    0x07FF  // ��
+    0x0000, 
+    0xFFFF, 
+    0xF800, 
+    0x07E0, 
+    0x001F,
+    0xFFE0, 
+    0xF81F,
+    0x07FF  
 };
 uint8_t idx = 0;
 
-/**
- * @brief  LCD д����
- * @param  cmd : Ҫд�������
- */
+
 void LCD_Write_Cmd(__IO uint16_t cmd)
 {
     cmd = cmd;
     LCD_CMD_ADDR = cmd;
 }
 
-/**
- * @brief  LCD д����
- * @param  data : Ҫд�������
- */
+
 void LCD_Write_Data(__IO uint16_t data)
 {
     data = data;
@@ -62,17 +56,13 @@ uint16_t LCD_RD_DATA(void)
 	return ram;	 
 }	
 
-/**
- * @brief  ����ʱ�����/FreeRTOS�����ã�
- */
+
 static void LCD_Delay(uint32_t t)
 {
     while(t--);
 }
 
-/**
- * @brief  2.4�� ILI9341 LCD ��ʼ��
- */
+
 void LCD_Init(void)
 {
     int id = 0;
@@ -84,7 +74,7 @@ void LCD_Init(void)
 	id|=LCD_RD_DATA();  	//读取41 	
     printf("id : 0x%x\r\n",id);
 #if 1
-    // 2. ILI9341 ��׼��ʼ��ָ������
+    
     LCD_Write_Cmd(0xCF);
     LCD_Write_Data(0x00);
     LCD_Write_Data(0xC1);
@@ -115,41 +105,41 @@ void LCD_Init(void)
     LCD_Write_Data(0x00);
     LCD_Write_Data(0x00);
 
-    LCD_Write_Cmd(0xC0);    // ��Դ����1
+    LCD_Write_Cmd(0xC0);    
     LCD_Write_Data(0x23);
 
-    LCD_Write_Cmd(0xC1);    // ��Դ����2
+    LCD_Write_Cmd(0xC1);    
     LCD_Write_Data(0x10);
 
-    LCD_Write_Cmd(0xC5);    // VCOM����1
+    LCD_Write_Cmd(0xC5);   
     LCD_Write_Data(0x3E);
     LCD_Write_Data(0x28);
 
-    LCD_Write_Cmd(0xC7);    // VCOM����2
+    LCD_Write_Cmd(0xC7);   
     LCD_Write_Data(0x86);
 
-    LCD_Write_Cmd(0x36);    // �ڴ���ʿ���(��Ļ����)
-    LCD_Write_Data(0x48);   // ����ԭ��Ĭ����Ļ����
+    LCD_Write_Cmd(0x36);   
+    LCD_Write_Data(0x48); 
 
-    LCD_Write_Cmd(0x3A);    // ���ظ�ʽ 16λRGB
+    LCD_Write_Cmd(0x3A);  
     LCD_Write_Data(0x55);
 
-    LCD_Write_Cmd(0xB1);    // ֡���ʿ���
+    LCD_Write_Cmd(0xB1);   
     LCD_Write_Data(0x00);
     LCD_Write_Data(0x18);
 
-    LCD_Write_Cmd(0xB6);    // ��ʾ���ܿ���
+    LCD_Write_Cmd(0xB6);   
     LCD_Write_Data(0x08);
     LCD_Write_Data(0x82);
     LCD_Write_Data(0x27);
 
-    LCD_Write_Cmd(0xF2);    // ٤��ر�
+    LCD_Write_Cmd(0xF2);   
     LCD_Write_Data(0x00);
 
-    LCD_Write_Cmd(0x26);    // ٤������ѡ��
+    LCD_Write_Cmd(0x26);   
     LCD_Write_Data(0x01);
 
-    LCD_Write_Cmd(0xE0);    // ����٤��
+    LCD_Write_Cmd(0xE0);   
     LCD_Write_Data(0x0F);LCD_Write_Data(0x31);
     LCD_Write_Data(0x2B);LCD_Write_Data(0x0C);
     LCD_Write_Data(0x0E);LCD_Write_Data(0x08);
@@ -159,7 +149,7 @@ void LCD_Init(void)
     LCD_Write_Data(0x0E);LCD_Write_Data(0x09);
     LCD_Write_Data(0x00);
 
-    LCD_Write_Cmd(0xE1);    // ����٤��
+    LCD_Write_Cmd(0xE1);   
     LCD_Write_Data(0x00);LCD_Write_Data(0x0E);
     LCD_Write_Data(0x14);LCD_Write_Data(0x03);
     LCD_Write_Data(0x11);LCD_Write_Data(0x07);
@@ -169,67 +159,55 @@ void LCD_Init(void)
     LCD_Write_Data(0x31);LCD_Write_Data(0x36);
     LCD_Write_Data(0x0F);
 
-    LCD_Write_Cmd(0x11);    // �˳�˯��ģʽ
+    LCD_Write_Cmd(0x11);  
     LCD_Delay(1200);
 
-    LCD_Write_Cmd(0x29);    // ������ʾ
+    LCD_Write_Cmd(0x29);   
     LCD_Delay(200);
 
 #else
-    // ��ֻ��һ���������������ɫģʽ��������������ʼ������
+   
     LCD_Write_Cmd(0x3A);
     LCD_Write_Data(0x55);  // 16bit RGB565
 #endif
-
-    // �������� PB0
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, GPIO_PIN_SET);
 }
 
-/**
- * @brief  ����LCD��ʾ����
- * @param  x1,y1: �������
- * @param  x2,y2: �յ�����
- */
+
 void LCD_Set_Window(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2)
 {
-    LCD_Write_Cmd(0x2A);    // �е�ַ
+    LCD_Write_Cmd(0x2A); 
     LCD_Write_Data(x1 >> 8);
     LCD_Write_Data(x1 & 0xFF);
     LCD_Write_Data(x2 >> 8);
     LCD_Write_Data(x2 & 0xFF);
 
-    LCD_Write_Cmd(0x2B);    // �е�ַ
+    LCD_Write_Cmd(0x2B);   
     LCD_Write_Data(y1 >> 8);
     LCD_Write_Data(y1 & 0xFF);
     LCD_Write_Data(y2 >> 8);
     LCD_Write_Data(y2 & 0xFF);
 
-    LCD_Write_Cmd(0x2C);    // д��GRAMָ��
+    LCD_Write_Cmd(0x2C);   
 }
 
-/**
- * @brief  �������ָ����ɫ
- * @param  color : RGB565 ��ɫֵ
- */
+
 void LCD_Fill(uint16_t color)
 {
     uint32_t i;
-    // ����ȫ������ 0,0 ~ 239,319
+    
     LCD_Set_Window(0, 0, 239, 319);
 
-    // ѭ��д����ɫ 240*320 = 76800 ����
     for(i = 0; i < 76800; i++)
     {
         LCD_Write_Data(color);
     }
 }
 
-/**
- * @brief  ����ˢ��ɫ
- */
+
 void LCD_Clear_White(void)
 {
-    LCD_Fill(0xFFFF);  // 0xFFFF = ��ɫ(RGB565)
+    LCD_Fill(0xFFFF); 
 }
 
 /* USER CODE END 0 */
