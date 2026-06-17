@@ -33,12 +33,12 @@
 #include "filesystem.h"
 #include "wifi.h"
 
-//#include "lvgl.h"
-//#include "lv_port_disp.h"   // 你的显示驱动头文件
+#include "lvgl.h"
+#include "lv_port_disp.h"   // 你的显示驱动头文件
 
 /* USER CODE END Includes */
 
-/* Private typedef -----------------------------------------------------------*/
+/* Private type def -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
 
 /* USER CODE END PTD */
@@ -127,18 +127,18 @@ int main(void)
     printf("start\r\n");
 //    format_sd_card("0:");
 
-//    lv_init();
+    lv_init();
 
     /* 初始化显示驱动 */
-//    lv_port_disp_init();
+    lv_port_disp_init();
 
-    /* 可选：初始化输入设备（暂不实现） */
-    // lv_port_indev_init();
+//    /* 可选：初始化输入设备（暂不实现） */
+//    lv_port_indev_init();
 
 //    /* 创建一些 UI 示例 */
-//    lv_obj_t * label = lv_label_create(lv_screen_active());
-//    lv_label_set_text(label, "Hello LVGL on FSMC!");
-//    lv_obj_center(label);
+    lv_obj_t * label = lv_label_create(lv_screen_active());
+    lv_label_set_text(label, "Hello LVGL on FSMC!");
+    lv_obj_center(label);
     
 //    list_directory("/");
 //    create_directory("0:/123456");
@@ -154,7 +154,7 @@ int main(void)
     while(1) {
 
         /* USER CODE END WHILE */
-//        lv_timer_handler();
+        lv_timer_handler();
         HAL_Delay(10);
         /* USER CODE BEGIN 3 */
     }
