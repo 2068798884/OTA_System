@@ -1,23 +1,23 @@
 #ifndef __FILESYSTEM_H
 #define __FILESYSTEM_H
 
-#include "diskio.h"
-#include "ff.h"
-
-#include "fatfs.h"
-#include "sdio.h"
-#include <stdio.h>
-#include <string.h>
-
-extern FIL fil;           // ÎÄ¼ş¶ÔÏó
-extern DIR dir;           // Ä¿Â¼¶ÔÏó
-extern FILINFO fno;       // ÎÄ¼şĞÅÏ¢¶ÔÏó
-
-extern UINT bytesRead;    // Êµ¼Ê¶ÁÈ¡µÄ×Ö½ÚÊı
-extern char readBuf[512]; // ÎÄ¼ş¶ÁÈ¡»º³åÇø
-
-void sd_card_init(void);
-void read_file_example(const char* path);
-void list_directory_example(const char* path);
-
+#ifdef __cplusplus
+extern "C" {
 #endif
+
+#include "ff.h"
+#include "ui.h"
+
+/* è·å– FATFS æ–‡ä»¶æ“ä½œæ¥å£ï¼Œä¾› UI å±‚ä½¿ç”¨ */
+file_ops_t* get_fatfs_ops(void);
+
+/* é«˜çº§æ–‡ä»¶æ“ä½œå‡½æ•°ï¼ˆUI æŒ‰é’®å›è°ƒä¼šè°ƒç”¨ï¼‰ */
+void fs_create_file(const char *path);
+void fs_create_dir(const char *path);
+void fs_delete_item(const char *path);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __FILESYSTEM_H */

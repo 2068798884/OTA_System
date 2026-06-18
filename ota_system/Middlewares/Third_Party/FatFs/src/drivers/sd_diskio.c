@@ -129,30 +129,20 @@ DRESULT SD_read(BYTE lun, BYTE *buff, DWORD sector, UINT count)
   DRESULT res = RES_ERROR;
   uint32_t timeout = 100000;
 
-//  if(BSP_SD_ReadBlocks((uint32_t*)buff, 
-//                       (uint32_t) (sector), 
-//                       count, SD_DATATIMEOUT) == MSD_OK)
-//  {
-//    while(BSP_SD_GetCardState()!= MSD_OK)
-//    {
-//      if (timeout-- == 0)
-//      {
-//        return RES_ERROR;
-//      }
-//    }
-//    res = RES_OK;
-//  }
-    static uint8_t align_buf[512] __attribute__((aligned(4)));
-    for (UINT i = 0; i < count; i++) {
-
-        if (BSP_SD_ReadBlocks((uint32_t*)align_buf, sector + i, 1, HAL_MAX_DELAY) != HAL_OK) {
-            return RES_ERROR;
-        }
-        // 等待传输完成
-        while (BSP_SD_GetCardState() != MSD_OK);
-        memcpy(buff + i * 512, align_buf, 512);
-        res = RES_OK;
+  if(BSP_SD_ReadBlocks((uint32_t*)buff, 
+                       (uint32_t) (sector), 
+                       count, SD_DATATIMEOUT) == MSD_OK)
+  {
+    while(BSP_SD_GetCardState()!= MSD_OK)
+    {
+      if (timeout-- == 0)
+      {
+        return RES_ERROR;
+      }
     }
+    res = RES_OK;
+  }
+  
   return res;
 }
 
@@ -170,29 +160,20 @@ DRESULT SD_write(BYTE lun, const BYTE *buff, DWORD sector, UINT count)
   DRESULT res = RES_ERROR;
   uint32_t timeout = 100000;
 
-//  if(BSP_SD_WriteBlocks((uint32_t*)buff, 
-//                        (uint32_t)(sector), 
-//                        count, SD_DATATIMEOUT) == MSD_OK)
-//  {
-//    while(BSP_SD_GetCardState()!= MSD_OK)
-//    {
-//      if (timeout-- == 0)
-//      {
-//        return RES_ERROR;
-//      }
-//    }    
-//    res = RES_OK;
-//  }
-  static uint8_t align_buf[512] __attribute__((aligned(4)));
-    for (UINT i = 0; i < count; i++) {
-        memcpy(align_buf, buff + i * 512, 512);
-        if (BSP_SD_WriteBlocks((uint32_t*)align_buf, sector + i, 1, HAL_MAX_DELAY) != HAL_OK) {
-            return RES_ERROR;
-        }
-        // 等待传输完成
-        while (BSP_SD_GetCardState() != MSD_OK);
-        res = RES_OK;
-    }
+  if(BSP_SD_WriteBlocks((uint32_t*)buff, 
+                        (uint32_t)(sector), 
+                        count, SD_DATATIMEOUT) == MSD_OK)
+  {
+    while(BSP_SD_GetCardState()!= MSD_OK)
+    {
+      if (timeout-- == 0)
+      {
+        return RES_ERROR;
+      }
+    }    
+    res = RES_OK;
+  }
+  
   return res;
 }
 #endif /* _USE_WRITE == 1 */
