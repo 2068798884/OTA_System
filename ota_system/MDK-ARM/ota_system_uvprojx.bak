@@ -83,7 +83,7 @@
             <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>1</RunUserProg2>
             <UserProg1Name>"$K\ARM\ARMCC\bin\fromelf.exe" --bin --output .\ota_system.bin .\ota_system\ota_system.axf</UserProg1Name>
-            <UserProg2Name></UserProg2Name>
+            <UserProg2Name>"$K\ARM\ARMCC\bin\fromelf.exe" --text -a -c --output .\ota_system.dis .\ota_system\ota_system.axf</UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
             <nStopA1X>0</nStopA1X>
@@ -644,6 +644,16 @@
               <FileName>my_queue.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\BSP\my_queue.h</FilePath>
+            </File>
+            <File>
+              <FileName>touch.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\BSP\touch.c</FilePath>
+            </File>
+            <File>
+              <FileName>touch.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\BSP\touch.h</FilePath>
             </File>
           </Files>
         </Group>

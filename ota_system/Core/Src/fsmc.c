@@ -23,6 +23,12 @@
 
 /* USER CODE BEGIN 0 */
 
+#include "touch.h"
+
+uint32_t POINT_COLOR=0xFF000000;		//画笔颜色
+uint32_t BACK_COLOR =0xFFFFFFFF;  	//背景色 
+
+
 uint16_t color_buf[] = {
     0x0000, 
     0xFFFF, 
@@ -56,6 +62,18 @@ uint16_t LCD_RD_DATA(void)
 	return ram;	 
 }	
 
+void LCD_WriteReg(u16 LCD_Reg,u16 LCD_RegValue)
+{	
+	LCD_CMD_ADDR = LCD_Reg;		//写入要写的寄存器序号	 
+	LCD_DATA_ADDR = LCD_RegValue;//写入数据	    		 
+}	   
+
+u16 LCD_ReadReg(u16 LCD_Reg)
+{										   
+	LCD_Write_Cmd(LCD_Reg);		//写入要读的寄存器序号
+	delay_us(5);		  
+	return LCD_RD_DATA();		//返回读到的值
+}
 
 static void LCD_Delay(uint32_t t)
 {
@@ -65,14 +83,13 @@ static void LCD_Delay(uint32_t t)
 
 void LCD_Init(void)
 {
-    int id = 0;
     LCD_Write_Cmd(0XD3);				   
-	id=LCD_RD_DATA();	//dummy read 	
-	id=LCD_RD_DATA();	//读到0X00
-	id=LCD_RD_DATA();   	//读取93								   
-	id<<=8;
-	id|=LCD_RD_DATA();  	//读取41 	
-    printf("id : 0x%x\r\n",id);
+	tp_dev.id=LCD_RD_DATA();	//dummy read 	
+	tp_dev.id=LCD_RD_DATA();	//读到0X00
+	tp_dev.id=LCD_RD_DATA();   	//读取93								   
+	tp_dev.id<<=8;
+	tp_dev.id|=LCD_RD_DATA();  	//读取41 	
+    printf("id : 0x%x\r\n",tp_dev.id);
 #if 1
     
     LCD_Write_Cmd(0xCF);

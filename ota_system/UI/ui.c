@@ -175,7 +175,7 @@ static void btn_return_cb(lv_event_t *e) {
 static void keyboard_ready_cb(lv_event_t *e)
 {
     lv_obj_t *ta = (lv_obj_t *)lv_event_get_user_data(e);
-    lv_obj_t *kb = lv_obj_get_parent(lv_event_get_target(e));
+    lv_obj_t *kb = lv_event_get_target(e);
 
     const char *name = lv_textarea_get_text(ta);
     if (strlen(name) == 0) return;
@@ -188,11 +188,27 @@ static void keyboard_ready_cb(lv_event_t *e)
         if (g_create_file_cb) g_create_file_cb(g_cur_path, name);
     }
 
-    // 关闭键盘和对话框
-    lv_obj_del(kb);
-    lv_obj_del(lv_obj_get_parent(ta));
+    /* 找到 bg 遮罩层: ta->dlg->bg */
+    lv_obj_t *dlg = lv_obj_get_parent(ta);
+    lv_obj_t *bg  = lv_obj_get_parent(dlg);
+
+    lv_obj_del(kb);   /* 删除键盘 */
+    lv_obj_del(bg);   /* 删除整个对话框(bg/dlg/ta 级联删除) */
 
     UI_RefreshFileList();
+}
+
+/* 对话框取消按钮回调 */
+static void dialog_cancel_cb(lv_event_t *e)
+{
+    lv_obj_t *ta = (lv_obj_t *)lv_event_get_user_data(e);
+    lv_obj_t *dlg = lv_obj_get_parent(ta);
+    lv_obj_t *bg  = lv_obj_get_parent(dlg);
+
+    /* 从 bg 的 user_data 中取出键盘 */
+    lv_obj_t *kb = (lv_obj_t *)lv_obj_get_user_data(bg);
+    if (kb) lv_obj_del(kb);
+    lv_obj_del(bg);
 }
 
 static void create_dialog(const char *title, int is_dir)
@@ -206,7 +222,7 @@ static void create_dialog(const char *title, int is_dir)
 
     // 对话框容器
     lv_obj_t *dlg = lv_obj_create(bg);
-    lv_obj_set_size(dlg, 220, 150);
+    lv_obj_set_size(dlg, 220, 160);
     lv_obj_center(dlg);
     lv_obj_set_flex_flow(dlg, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_style_pad_all(dlg, 10, 0);
@@ -221,11 +237,23 @@ static void create_dialog(const char *title, int is_dir)
     lv_textarea_set_placeholder_text(ta, "Enter name...");
     lv_obj_set_user_data(ta, (void*)(intptr_t)is_dir);
 
+    /* 取消按钮 */
+    lv_obj_t *btn_cancel = lv_button_create(dlg);
+    lv_obj_set_size(btn_cancel, lv_pct(100), 30);
+    lv_obj_set_style_bg_color(btn_cancel, lv_palette_main(LV_PALETTE_RED), LV_PART_MAIN);
+    lv_obj_t *btn_c_label = lv_label_create(btn_cancel);
+    lv_label_set_text(btn_c_label, "Cancel");
+    lv_obj_center(btn_c_label);
+    lv_obj_add_event_cb(btn_cancel, dialog_cancel_cb, LV_EVENT_CLICKED, ta);
+
     // 键盘
     lv_obj_t *kb = lv_keyboard_create(lv_screen_active());
     lv_keyboard_set_textarea(kb, ta);
     lv_obj_set_size(kb, lv_pct(100), 120);
     lv_obj_add_event_cb(kb, keyboard_ready_cb, LV_EVENT_READY, ta);
+
+    /* 将 kb 保存到 bg 的 user_data，供取消时使用 */
+    lv_obj_set_user_data(bg, (void *)kb);
 }
 
 static void btn_create_file_cb(lv_event_t *e)

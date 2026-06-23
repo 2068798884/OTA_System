@@ -39,9 +39,12 @@ extern uint8_t idx;
 #define LCD_BASE        ((uint32_t)0x6C000000)
 #define LCD_DATA_ADDR    (*(__IO uint16_t *)(LCD_BASE | 0x00000800))
 #define LCD_CMD_ADDR   (*(__IO uint16_t *)(LCD_BASE))
-
+     
 /* USER CODE END Private defines */
 
+extern uint32_t POINT_COLOR;		//»­±ÊÑÕÉ«
+extern uint32_t BACK_COLOR;  	    //±³¾°É« 
+     
 void MX_FSMC_Init(void);
 void HAL_SRAM_MspInit(SRAM_HandleTypeDef* hsram);
 void HAL_SRAM_MspDeInit(SRAM_HandleTypeDef* hsram);

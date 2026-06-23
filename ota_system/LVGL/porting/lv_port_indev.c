@@ -11,6 +11,8 @@
  *********************/
 #include "lv_port_indev.h"
 
+#include "touch.h"
+
 /*********************
  *      DEFINES
  *********************/
@@ -183,16 +185,18 @@ static void touchpad_read(lv_indev_t * indev_drv, lv_indev_data_t * data)
     static int32_t last_x = 0;
     static int32_t last_y = 0;
 
-    /*Save the pressed coordinates and the state*/
-    if(touchpad_is_pressed()) {
-        touchpad_get_xy(&last_x, &last_y);
-        data->state = LV_INDEV_STATE_PRESSED;
-    }
-    else {
-        data->state = LV_INDEV_STATE_RELEASED;
+    TP_Scan(0);
+
+    if (tp_dev.sta & TP_PRES_DOWN) {
+        if (tp_dev.x[0] < 0xFF00 && tp_dev.y[0] < 0xFF00) {
+            last_x = tp_dev.x[0];
+            last_y = tp_dev.y[0];
+        }
+        data->state = LV_INDEV_STATE_PR;
+    } else {
+        data->state = LV_INDEV_STATE_REL;
     }
 
-    /*Set the last pressed coordinates*/
     data->point.x = last_x;
     data->point.y = last_y;
 }
@@ -328,7 +332,6 @@ static void encoder_init(void)
 /*Will be called by the library to read the encoder*/
 static void encoder_read(lv_indev_t * indev_drv, lv_indev_data_t * data)
 {
-
     data->enc_diff = encoder_diff;
     data->state = encoder_state;
 }
@@ -346,7 +349,7 @@ static void encoder_handler(void)
  * Button
  * -----------------*/
 
-/*Initialize your buttons*/
+/*Initialize your button*/
 static void button_init(void)
 {
     /*Your code comes here*/
@@ -355,7 +358,6 @@ static void button_init(void)
 /*Will be called by the library to read the button*/
 static void button_read(lv_indev_t * indev_drv, lv_indev_data_t * data)
 {
-
     static uint8_t last_btn = 0;
 
     /*Get the pressed button's ID*/
@@ -378,9 +380,8 @@ static int8_t button_get_pressed_id(void)
 {
     uint8_t i;
 
-    /*Check to buttons see which is being pressed (assume there are 2 buttons)*/
+    /*Check to see which button is pressed (0, 1, 2 ...)*/
     for(i = 0; i < 2; i++) {
-        /*Return the pressed button's ID*/
         if(button_is_pressed(i)) {
             return i;
         }
@@ -401,7 +402,7 @@ static bool button_is_pressed(uint8_t id)
 
 #else /*Enable this file at the top*/
 
-/*This dummy typedef exists purely to silence -Wpedantic.*/
+/*This dummy typedef exists purely to silence a compiler warning.*/
 typedef int keep_pedantic_happy;
-#endif
 
+#endif

@@ -36,7 +36,7 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
-
+void delay_us(uint32_t nus);
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/

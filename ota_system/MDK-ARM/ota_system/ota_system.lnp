@@ -15,6 +15,8 @@
 ".\ota_system\wifi.o"
 ".\ota_system\filesystem.o"
 ".\ota_system\my_queue.o"
+".\ota_system\touch.o"
+".\ota_system\myi2c.o"
 ".\ota_system\stm32f1xx_hal_gpio_ex.o"
 ".\ota_system\stm32f1xx_hal_tim.o"
 ".\ota_system\stm32f1xx_hal_tim_ex.o"
